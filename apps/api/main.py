@@ -227,6 +227,30 @@ def llm_models() -> dict:
     }
 
 
+@app.get("/llm/ping", tags=["system"])
+def llm_ping(model: str = "", json_schema: bool = True) -> dict:
+    """Diagnostics: one tiny chat call (about 20 tokens) to see Fireworks' raw answer for a model.
+    Returns the HTTP status and the start of the response body, never the key."""
+    import httpx
+
+    if not settings.fireworks_api_key:
+        return {"error": "FIREWORKS_API_KEY not set"}
+    m = model or settings.fireworks_model
+    payload: dict = {"model": m, "max_tokens": 20, "temperature": 0,
+                     "messages": [{"role": "user", "content": 'Reply with {"ok": true}'}]}
+    if json_schema:
+        payload["response_format"] = {"type": "json_schema", "json_schema": {
+            "name": "Ping", "schema": {"type": "object", "properties": {"ok": {"type": "boolean"}},
+                                       "required": ["ok"]}}}
+    try:
+        with httpx.Client(base_url=settings.fireworks_base_url, timeout=60) as c:
+            r = c.post("/chat/completions", json=payload,
+                       headers={"Authorization": f"Bearer {settings.fireworks_api_key}"})
+        return {"model": m, "json_schema": json_schema, "status": r.status_code, "body": r.text[:500]}
+    except Exception as err:
+        return {"model": m, "error": f"{type(err).__name__}: {str(err)[:200]}"}
+
+
 # =============================================================================
 # Projects
 # =============================================================================
