@@ -111,7 +111,9 @@ class LLMClient:
         payload = {
             "model": model,
             "temperature": temperature,
-            "max_tokens": max_tokens,
+            # Current Fireworks models reason before answering, and reasoning tokens count toward
+            # max_tokens; leave room so the JSON answer is never cut off (finish_reason=length).
+            "max_tokens": max(max_tokens, self.settings.fireworks_min_max_tokens),
             "messages": [
                 {"role": "system", "content": system_with_schema},
                 {"role": "user", "content": user},

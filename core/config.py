@@ -29,6 +29,8 @@ class Settings(BaseSettings):
     fireworks_model_localization: str = ""
     fireworks_timeout_s: float = 90.0
     fireworks_max_retries: int = 2
+    # Floor for max_tokens on every call (reasoning models spend tokens thinking first).
+    fireworks_min_max_tokens: int = 16000
 
     # --- Web research ------------------------------------------------------
     search_provider: Literal["none", "tavily", "brave", "serper", "seed"] = "seed"
