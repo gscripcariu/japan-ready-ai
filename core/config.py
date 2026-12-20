@@ -24,7 +24,7 @@ class Settings(BaseSettings):
     fireworks_api_key: str = ""
     fireworks_base_url: str = "https://api.fireworks.ai/inference/v1"
     # Choose any Fireworks serverless model that supports JSON-schema output.
-    fireworks_model: str = "accounts/fireworks/models/kimi-k2p5"
+    fireworks_model: str = "accounts/fireworks/models/kimi-k3p1-pro"
     # Optional stronger model for Japanese writing; falls back to fireworks_model.
     fireworks_model_localization: str = ""
     fireworks_timeout_s: float = 90.0

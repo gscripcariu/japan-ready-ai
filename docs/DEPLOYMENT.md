@@ -50,7 +50,7 @@ Allow 45–60 minutes the first time. Do it **before** recording the video.
 | Variable | Value |
 |---|---|
 | `FIREWORKS_API_KEY` | your key |
-| `FIREWORKS_MODEL` | the model you chose, e.g. `accounts/fireworks/models/kimi-k2p5` (check it in the Fireworks model catalog) |
+| `FIREWORKS_MODEL` | the model you chose, e.g. `accounts/fireworks/models/kimi-k3p1-pro` (check it in the Fireworks model catalog) |
 | `FIREWORKS_MODEL_LOCALIZATION` | the winner of `scripts/compare_localization_models.py`, or leave empty |
 | `SUPABASE_URL`, `SUPABASE_SERVICE_KEY` | from step 1 |
 | `CORS_ORIGINS` | leave `http://localhost:3000` for now; you will add the Vercel address in step 4 |
