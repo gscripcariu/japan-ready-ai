@@ -1,36 +1,31 @@
-# Japan-Ready AI
+# Japan-Ready OS
 
-**From Romanian products to Japanese markets — powered by evidence-first, multi-agent AI.**
+**A market-entry operating system for European food producers entering Japan.**
+Give it a producer's website, or describe the products, and a team of 14 specialised AI agents does the work a
+Japan-market consultant would do:
 
-Japan-Ready AI is a multi-agent business-development platform. A Romanian food producer describes its
-product; a team of specialised AI agents then:
+| | |
+|---|---|
+| **Intake** | reads the producer's website and builds the company and product profile |
+| **Product intelligence** | Japan-readiness per product, gaps, positioning |
+| **Regulatory Navigator** | import and labelling checklist per product, every item linked to an official Japanese source |
+| **Market Intelligence** | sector evidence, with sources |
+| **Pricing Strategist** | EXW → duty-paid landed cost → estimated Tokyo shelf price in yen, all assumptions visible |
+| **Spec-Sheet Writer** | 商品規格書 draft — the product specification sheet importers ask for |
+| **Buyer Discovery & Intelligence** | real Japanese buyers only, researched page by page, every fact verified in code |
+| **Fit Scoring & Shortlist** | transparent weighted score, learns from real buyer replies |
+| **Japanese Proposal Writer** | formal first-contact letter, back-translation, automatic letter checks, rehearsal objections |
+| **Follow-up Planner** | business-day cadence per buyer |
+| **Evidence Auditor & Report Writer** | deterministic QA, next actions, exportable report |
+| **Copilot** | ask anything about the project; answers cite the project's own evidence |
 
-1. assesses how ready the product is for Japan,
-2. researches the Japanese market,
-3. finds real prospective Japanese buyers,
-4. builds an evidence-backed dossier on each one,
-5. ranks them with a transparent score,
-6. drafts a culturally appropriate **Japanese** proposal for the top three,
-7. checks every claim, and recommends next actions.
+A durable task-graph engine runs the agents in parallel, survives restarts, and works on serverless hosting.
+A human approves everything; nothing is ever sent by the platform.
 
-A human approves everything. Nothing is ever sent automatically.
+> **Trust by design:** the model cannot verify itself. A claim is *Verified* only when code finds its quoted
+> excerpt on the fetched page. Everything else is labelled *AI inference* or *Needs verification*.
 
-> **The killer feature: an evidence trail.** Every statement is labelled
-> **Verified** (a public source contains it — we checked), **AI inference**, or **Needs verification**.
-> The AI cannot mark its own claims as verified; code does that by finding the quoted text on the source page.
-
-Built for the **Startup track of the Fireworks Ultra-fast Buildathon 2026**.
-
-| Dashboard | Evidence trail | Japanese proposal |
-|---|---|---|
-| ![Dashboard](docs/screenshots/dashboard.png) | ![Prospect](docs/screenshots/prospect.png) | ![Proposal](docs/screenshots/proposal.png) |
-
-| Live progress | On a phone | |
-| ![Live progress](docs/screenshots/live-progress.png) | ![Mobile](docs/screenshots/mobile-proposal.png) | |
-
-_Screenshots show the clearly-labelled illustrative demo (mock mode)._
-
----
+Architecture: [docs/v2/ARCHITECTURE.md](docs/v2/ARCHITECTURE.md) · Build contracts: [docs/v2/CONTRACTS.md](docs/v2/CONTRACTS.md)
 
 ## Try it in 5 minutes (no API keys needed)
 
@@ -81,7 +76,7 @@ The interactive API documentation is at **http://localhost:8000/docs**.
 ### Check that everything works
 
 ```bash
-make test     # 39 automated tests — all should pass (includes a simulated live run)
+make test     # all automated tests — should all pass (includes simulated live runs)
 make eval     # runs 5 test company profiles through the full workflow
 ```
 
@@ -113,7 +108,7 @@ Restart the API after changing `.env`.
 ```bash
 python scripts/validate_seeds.py                       # check your curated prospect list (and that each site answers)
 python scripts/compare_localization_models.py   --models accounts/fireworks/models/<model-a> accounts/fireworks/models/<model-b>   # rate Japanese drafts side by side
-python scripts/export_demo_run.py                      # refresh the offline demo the web app falls back to
+python scripts/export_demo_workspace.py                      # refresh the offline demo the web app falls back to
 ```
 
 ---

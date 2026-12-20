@@ -19,5 +19,13 @@ DEMO_COMPANY = CompanyProfile(
         shelf_life="24 months",
         min_order_quantity="1 pallet (to confirm)",
         packaging="250 g glass jar, gift box option",
+    ), ProductInput(
+        name="Carpathian Linden Honey 400 g",
+        description="Raw linden (tei) honey with a minty, floral finish; glass jar; batch-traceable.",
+        category="honey",
+        certifications=["HACCP (to confirm)"],
+        price_range_eur="EXW 7–9 € per jar (to confirm)",
+        shelf_life="24 months",
+        packaging="400 g glass jar",
     )],
 )

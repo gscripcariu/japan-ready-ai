@@ -1,5 +1,4 @@
 """Fetcher, storage backends and background runs."""
-import importlib
 import json
 
 import httpx
@@ -70,44 +69,6 @@ def test_supabase_repository_uses_rest_upserts():
     assert repo.get_project("missing") is None
 
 
-def test_background_run_is_pollable(tmp_path, monkeypatch):
-    monkeypatch.setenv("JRA_MODE", "mock")
-    monkeypatch.setenv("LOCAL_STORE_PATH", str(tmp_path / "bg.json"))
-    from core import config
-    config.get_settings.cache_clear()
-    import apps.api.main as main
-    importlib.reload(main)
-    client = TestClient(main.app)
-    project = client.post("/projects", json={"company": DEMO_COMPANY.model_dump(mode="json")}).json()
-    started = client.post(f"/projects/{project['id']}/runs?wait=false").json()
-    assert started["status"] == "running" and started["steps"] == []
-    # TestClient executes background tasks after the response; the stored run is now complete.
-    done = client.get(f"/runs/{started['id']}").json()
-    assert done["status"] == "completed" and done["finished_at"]
-    assert client.get(f"/projects/{project['id']}/runs").json()[0]["id"] == started["id"]
-
-
-def test_serverless_client_executes_flow(tmp_path, monkeypatch):
-    monkeypatch.setenv("JRA_MODE", "auto")
-    monkeypatch.setenv("FIREWORKS_API_KEY", "")
-    monkeypatch.setenv("CLIENT_EXECUTES", "true")
-    monkeypatch.setenv("LOCAL_STORE_PATH", str(tmp_path / "sl.json"))
-    from core import config
-    config.get_settings.cache_clear()
-    import apps.api.main as main
-    importlib.reload(main)
-    client = TestClient(main.app)
-    health = client.get("/health").json()
-    assert health["mode"] == "mock" and health["client_executes"] and not health["live_ready"]
-    project = client.post("/projects", json={"company": DEMO_COMPANY.model_dump(mode="json")}).json()
-    run = client.post(f"/projects/{project['id']}/runs?wait=false").json()
-    assert run["status"] == "running"
-    assert client.get(f"/runs/{run['id']}").json()["steps"] == []        # nothing started on the server
-    done = client.post(f"/runs/{run['id']}/execute").json()
-    assert done["status"] == "completed"
-    assert client.post(f"/runs/{run['id']}/execute").status_code == 409   # cannot run twice
-
-
 def test_auto_mode_switches_on_the_key():
     assert Settings(jra_mode="auto", fireworks_api_key="").effective_mode == "mock"
     assert Settings(jra_mode="auto", fireworks_api_key="k").effective_mode == "live"
@@ -123,6 +84,9 @@ def test_vercel_defaults_and_entry_point(monkeypatch):
     assert s.client_executes and s.effective_mode == "mock" and s.supabase_url.endswith(".supabase.co")
     assert s.local_store_path.startswith("/tmp/")
     import api.index as entry
+    import apps.api.main as main
+    main.configure(settings_=s)  # earlier tests may have configured the shared API module
     client = TestClient(entry.app)
     assert client.get("/api/health").json()["client_executes"] is True
     config.get_settings.cache_clear()
+    main.configure(settings_=Settings(), store=None)

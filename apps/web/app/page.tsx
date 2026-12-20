@@ -1,231 +1,179 @@
 "use client";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Banner, Panel, ScoreBar, TierBadge } from "@/components/ui";
-import { useRun } from "@/components/useRun";
-import { loadRanking, reportUrl, withRun } from "@/lib/api";
-import type { RankingRow } from "@/lib/types";
+import { Callout, Icon, Panel, Spinner } from "@/components/ui";
+import { OFFLINE_DEMO_JOB, api, errorText, workspaceHref } from "@/lib/api";
+import { relative } from "@/lib/format";
+import type { Job, Project } from "@/lib/types";
 
-const AGENTS: [string, string][] = [
-  ["product_analyst", "Product Analyst"], ["market_researcher", "Market Researcher"],
-  ["buyer_discovery", "Buyer Discovery"], ["buyer_intelligence", "Buyer Intelligence"],
-  ["matchmaking", "Matchmaking"], ["localization", "Japanese Localization"], ["quality_assurance", "Quality Assurance"],
+type Row = { project: Project; job: Job | null };
+
+const FLOW = [
+  { en: "Intake", ja: "受付", d: "Reads your site or form" },
+  { en: "Product", ja: "商品分析", d: "Japan readiness & gaps" },
+  { en: "Regulatory", ja: "規制", d: "Official sources only" },
+  { en: "Pricing", ja: "価格", d: "Landed cost → shelf" },
+  { en: "Buyers", ja: "バイヤー", d: "Evidence-checked dossiers" },
+  { en: "Proposals", ja: "提案書", d: "Polite Japanese letters" },
+  { en: "QA", ja: "品質保証", d: "Every claim labelled" },
 ];
 
-export default function Dashboard() {
-  const data = useRun();
-  const [ranking, setRanking] = useState<RankingRow[] | null>(null);
-  const runId = data?.run.id;
-  const ready = data?.source === "api" && data.run.status === "completed";
-  useEffect(() => {
-    if (ready && runId) loadRanking(runId).then(setRanking);
-  }, [ready, runId]);
+export default function Home() {
+  const router = useRouter();
+  const [rows, setRows] = useState<Row[] | null>(null);
+  const [loadError, setLoadError] = useState<string | null>(null);
+  const [demoBusy, setDemoBusy] = useState(false);
+  const [demoNote, setDemoNote] = useState<string | null>(null);
 
-  if (!data) return <p className="text-sm text-[var(--ink-2)]" role="status">Loading…</p>;
-  const { run, project, source, apiError } = data;
-  // A run still "running" 10 minutes after creation was interrupted (e.g. the tab was closed on serverless hosting).
-  const stale = run.status === "running" && Date.now() - new Date(run.created_at).getTime() > 10 * 60 * 1000;
-  const running = run.status === "running" && !stale;
-  const intel = run.product_intelligence[0];
-  const qualified = run.matches.filter((m) => m.tier !== "review").length;
-  const qa = run.qa;
-  const totalClaims = qa ? qa.verified_claims + qa.inferred_claims + qa.unknown_claims + qa.rejected_claims : 0;
-  const coverage = totalClaims ? Math.round((100 * (qa?.verified_claims ?? 0)) / totalClaims) : 0;
-  const proposalFor = Object.fromEntries(run.proposals.map((p) => [p.prospect_id, p.id]));
-  const done = new Set(run.steps.map((s) => s.agent));
-  const tokens = run.telemetry.reduce((n, c) => n + (c.prompt_tokens ?? 0) + (c.completion_tokens ?? 0), 0);
-  const adjusted = ranking?.some((r) => r.real_outcomes.length) ? ranking : null;
+  useEffect(() => {
+    let alive = true;
+    (async () => {
+      try {
+        const projects = await api.listProjects();
+        const sorted = [...projects].sort((a, b) => b.created_at.localeCompare(a.created_at)).slice(0, 8);
+        const withJobs = await Promise.all(
+          sorted.map(async (p) => {
+            const last = p.job_ids[p.job_ids.length - 1];
+            const job = last ? await api.getJob(last).catch(() => null) : null;
+            return { project: p, job };
+          }),
+        );
+        if (alive) setRows(withJobs);
+      } catch (e) {
+        if (alive) { setLoadError(errorText(e)); setRows([]); }
+      }
+    })();
+    return () => { alive = false; };
+  }, []);
+
+  async function openDemo() {
+    setDemoBusy(true);
+    setDemoNote(null);
+    try {
+      const job = await api.demo();
+      router.push(workspaceHref(job.id, "agents"));
+    } catch {
+      setDemoNote("API not reachable — opening the bundled offline demo.");
+      router.push(workspaceHref(OFFLINE_DEMO_JOB));
+    }
+  }
 
   return (
-    <div>
-      {apiError && <p className="mb-3 text-sm text-[var(--shu)]">{apiError} Showing the offline demo instead.</p>}
-      <Banner mode={run.mode} source={source} illustrative={project?.company.is_illustrative} />
-      <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
+    <div className="space-y-10">
+      {/* Hero */}
+      <section className="grid items-center gap-8 lg:grid-cols-[1.15fr_1fr]">
         <div>
-          <div className="eyebrow">Project dashboard</div>
-          <h1 className="mt-1 text-3xl font-semibold">{project?.company.name ?? "Demo company"}</h1>
-          <p className="mt-1 text-sm text-[var(--ink-2)]">
-            {intel?.product_name ?? project?.company.products[0]?.name} · {run.mode} mode · status{" "}
-            <strong>{run.status}</strong>
+          <div className="eyebrow flex items-center gap-2"><span className="h-px w-6 bg-[var(--shu)]" /> Market-entry intelligence · 日本市場参入</div>
+          <h1 className="font-display mt-4 text-[34px] leading-[1.08] sm:text-[46px]">
+            From a Romanian pantry<br className="hidden sm:block" /> to a <span className="text-[var(--shu)]">Japanese buyer</span>’s desk.
+          </h1>
+          <p className="mt-5 max-w-xl text-[16.5px] leading-relaxed text-[var(--ink-2)]">
+            A team of AI agents reads your products, finds Japanese importers backed by verifiable public evidence, prices your
+            shelf in yen and drafts polite Japanese proposals — and nothing is ever sent without your approval.
           </p>
+          <div className="mt-7 flex flex-wrap gap-3">
+            <Link href="/new" className="btn btn-primary px-5 py-3 text-[15px]">Start a market-entry analysis <Icon name="arrow" /></Link>
+            <button className="btn px-5 py-3 text-[15px]" onClick={openDemo} disabled={demoBusy} aria-busy={demoBusy}>
+              {demoBusy ? <Spinner label="Opening demo…" /> : <>Open illustrative demo</>}
+            </button>
+          </div>
+          {demoNote && <p className="mt-3 text-sm text-[var(--ink-2)]" role="status">{demoNote}</p>}
+          <dl className="mt-8 grid max-w-xl grid-cols-3 gap-4 border-t border-[var(--line)] pt-5 text-sm">
+            <div><dt className="eyebrow">Evidence</dt><dd className="mt-1 text-[var(--ink-2)]">Verified by code, never by a model</dd></div>
+            <div><dt className="eyebrow">Language</dt><dd className="mt-1 text-[var(--ink-2)]">Keigo letters with 【要確認】 guards</dd></div>
+            <div><dt className="eyebrow">Control</dt><dd className="mt-1 text-[var(--ink-2)]">You approve; the platform never sends</dd></div>
+          </dl>
         </div>
-        {!running && (
-          <a className="btn btn-ghost" href={reportUrl(run, source)} target="_blank" rel="noreferrer" download>
-            Export report (.md)
-          </a>
-        )}
-      </div>
 
-      {stale && (
-        <div className="mb-6 rounded border border-[var(--shu)] bg-[#fbf0ec] p-4 text-sm" role="alert">
-          <strong>This analysis was interrupted</strong> before it finished (the page may have been closed while it ran).{" "}
-          <a className="underline" href="/onboarding">Start a new analysis</a> and keep the dashboard open until it completes.
-        </div>
-      )}
-
-      {run.status === "failed" && (
-        <div className="mb-6 rounded border border-[var(--shu)] bg-[#fbf0ec] p-4 text-sm" role="alert">
-          <strong>The analysis stopped:</strong> {run.error}
-        </div>
-      )}
-
-      {running && (
-        <Panel eyebrow="Agents at work" title={`Step ${Math.min(done.size + 1, AGENTS.length)} of ${AGENTS.length}`}>
-          <ol className="grid gap-2 text-sm sm:grid-cols-2 lg:grid-cols-4" aria-live="polite">
-            {AGENTS.map(([key, label], i) => {
-              const state = done.has(key) ? "done" : i === done.size ? "active" : "waiting";
-              return (
-                <li key={key} className="flex items-center gap-2">
-                  <span className={`h-2.5 w-2.5 rounded-full ${state === "done" ? "bg-[var(--matcha)]" :
-                    state === "active" ? "animate-pulse bg-[var(--shu)]" : "bg-[var(--line)]"}`} />
-                  <span className={state === "waiting" ? "text-[var(--ink-2)]" : ""}>{label}</span>
-                </li>
-              );
-            })}
-          </ol>
-          <p className="mt-4 text-xs text-[var(--ink-2)]">Live research takes 1–3 minutes. This page updates by itself.</p>
-        </Panel>
-      )}
-
-      {!running && (
-        <>
-          <div className="mb-6 grid grid-cols-2 gap-4 md:grid-cols-4">
-            {[
-              ["Companies researched", run.dossiers.length],
-              ["Qualified prospects", qualified],
-              ["Proposals prepared", run.proposals.length],
-              ["Verified-claim share", `${coverage}%`],
-            ].map(([label, value]) => (
-              <div key={label as string} className="panel p-4">
-                <div className="eyebrow">{label}</div>
-                <div className="mt-2 text-3xl font-semibold">{value}</div>
-              </div>
+        <div className="panel relative overflow-hidden p-5 sm:p-6" aria-label="How the agents work">
+          <div className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-[var(--shu)] opacity-[0.08]" />
+          <div className="eyebrow">The agent pipeline</div>
+          <ol className="mt-4 space-y-0">
+            {FLOW.map((f, i) => (
+              <li key={f.en} className="relative flex items-start gap-3 pb-3 last:pb-0">
+                {i < FLOW.length - 1 && <span className="absolute left-[13px] top-7 h-[calc(100%-18px)] w-px bg-[var(--line-2)]" aria-hidden="true" />}
+                <span className={`grid h-7 w-7 shrink-0 place-items-center rounded-full border text-[11px] font-semibold ${i === 4 ? "border-[var(--shu)] bg-[var(--shu)] text-white" : "border-[var(--line-2)] bg-[var(--card)] text-[var(--ink-2)]"}`}>{i + 1}</span>
+                <div className="flex min-w-0 flex-1 items-baseline justify-between gap-3">
+                  <div className="min-w-0">
+                    <div className="text-[14px] font-semibold">{f.en} <span className="jp ml-1 text-[12.5px] font-normal text-[var(--ink-3)]">{f.ja}</span></div>
+                    <div className="text-[12.5px] text-[var(--ink-2)]">{f.d}</div>
+                  </div>
+                </div>
+              </li>
             ))}
+          </ol>
+          <div className="mt-5 flex flex-wrap gap-1.5 border-t border-[var(--line)] pt-4">
+            <span className="badge badge-dot b-verified">Verified</span>
+            <span className="badge badge-dot b-inferred">AI inference</span>
+            <span className="badge badge-dot b-unknown">Needs verification</span>
+            <span className="badge badge-dot b-rejected">Rejected</span>
           </div>
+        </div>
+      </section>
 
-          <div className="grid gap-6 lg:grid-cols-3">
-            <div className="space-y-6 lg:col-span-2">
-              <Panel eyebrow="Buyer intelligence pipeline" title="Ranked prospects"
-                     right={<span className="hidden text-xs text-[var(--ink-2)] sm:block">Internal prioritisation, not purchase probability</span>}>
-                {run.matches.length === 0 && <p className="text-sm text-[var(--ink-2)]">No prospects scored yet.</p>}
-                <ol className="divide-y divide-[var(--line)]">
-                  {run.matches.map((m, i) => (
-                    <li key={m.prospect_id} className="py-3">
-                      <div className="flex items-center justify-between gap-3">
-                        <div className="min-w-0">
-                          <span className="mr-2 text-[var(--ink-2)]">{i + 1}.</span>
-                          <Link href={withRun(`/prospect?id=${m.prospect_id}`, data)} className="font-medium hover:text-[var(--shu)]">{m.prospect_name}</Link>
-                          <div className="mt-1 truncate text-xs text-[var(--ink-2)]">{m.rationale}</div>
-                        </div>
-                        <div className="flex shrink-0 items-center gap-3">
-                          <TierBadge tier={m.tier} />
-                          <span className="w-14 text-right text-lg font-semibold">{m.score}</span>
-                        </div>
-                      </div>
-                      <div className="mt-2 flex items-center gap-3">
-                        <ScoreBar value={m.score} />
-                        {proposalFor[m.prospect_id] && (
-                          <Link href={withRun(`/proposal?id=${proposalFor[m.prospect_id]}`, data)} className="shrink-0 text-xs text-[var(--shu)] underline">
-                            Japanese proposal →
-                          </Link>
-                        )}
-                      </div>
-                    </li>
-                  ))}
-                </ol>
-              </Panel>
-
-              {adjusted && (
-                <Panel eyebrow="Learning loop" title="Ranking after real buyer responses">
-                  <table className="w-full text-sm">
-                    <thead className="text-left text-xs text-[var(--ink-2)]">
-                      <tr><th className="py-1">Prospect</th><th>Model</th><th>Adjusted</th><th>Real outcomes</th></tr>
-                    </thead>
-                    <tbody>
-                      {adjusted.map((r) => (
-                        <tr key={r.prospect_id} className="border-t border-[var(--line)]">
-                          <td className="py-2">{r.prospect_name}</td><td>{r.model_score}</td>
-                          <td className="font-semibold">{r.adjusted_score}</td>
-                          <td className="text-xs">{r.real_outcomes.join(", ") || "—"}</td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </Panel>
-              )}
-
-              {intel && (
-                <Panel eyebrow="Product intelligence" title={`Japan-readiness: ${intel.readiness_score}/100`}>
-                  <p className="mb-4 text-sm">{intel.japan_positioning}</p>
-                  <div className="grid gap-4 text-sm md:grid-cols-2">
-                    <div>
-                      <div className="eyebrow mb-2">Gaps to close</div>
-                      <ul className="list-disc space-y-1 pl-5">{intel.readiness_gaps.map((g) => <li key={g}>{g}</li>)}</ul>
-                    </div>
-                    <div>
-                      <div className="eyebrow mb-2">Regulatory topics — human verification</div>
-                      <ul className="list-disc space-y-1 pl-5">{intel.regulatory_flags.map((f) => <li key={f.topic}>{f.topic}</li>)}</ul>
-                    </div>
-                  </div>
-                </Panel>
-              )}
-            </div>
-
-            <div className="space-y-6">
-              <Panel eyebrow="Agent trace" title="Workflow">
-                <ol className="space-y-3 text-sm">
-                  {run.steps.map((s) => (
-                    <li key={s.agent} className="flex gap-3">
-                      <span className={`mt-1 h-2.5 w-2.5 shrink-0 rounded-full ${s.status === "ok" ? "bg-[var(--matcha)]" : "bg-[var(--shu)]"}`} />
-                      <div>
-                        <div className="font-medium">{AGENTS.find(([k]) => k === s.agent)?.[1] ?? s.agent}{" "}
-                          <span className="text-xs text-[var(--ink-2)]">{s.duration_ms} ms</span></div>
-                        <div className="text-xs text-[var(--ink-2)]">{s.detail}</div>
-                      </div>
-                    </li>
-                  ))}
-                </ol>
-              </Panel>
-
-              {qa && (
-                <Panel eyebrow="Evidence verification" title={`QA: ${qa.overall.replaceAll("_", " ")}`}>
-                  <div className="grid grid-cols-2 gap-2 text-sm">
-                    <span className="badge b-verified">Verified {qa.verified_claims}</span>
-                    <span className="badge b-inferred">Inferred {qa.inferred_claims}</span>
-                    <span className="badge b-unknown">Needs check {qa.unknown_claims}</span>
-                    <span className="badge b-rejected">Rejected {qa.rejected_claims}</span>
-                  </div>
-                </Panel>
-              )}
-
-              <Panel eyebrow="Sales intelligence" title="Next actions">
-                <ol className="space-y-2 text-sm">
-                  {run.next_actions.map((a) => (
-                    <li key={a.action} className="flex gap-2">
-                      <span className="font-semibold text-[var(--shu)]">P{a.priority}</span><span>{a.action}</span>
-                    </li>
-                  ))}
-                </ol>
-              </Panel>
-
-              <Panel eyebrow="Technology" title="Fireworks inference">
-                <dl className="grid grid-cols-2 gap-y-1 text-sm">
-                  <dt className="text-[var(--ink-2)]">Model calls</dt><dd>{run.telemetry.length}</dd>
-                  <dt className="text-[var(--ink-2)]">Mode</dt><dd>{run.mode}</dd>
-                  <dt className="text-[var(--ink-2)]">Tokens</dt><dd>{tokens ? tokens.toLocaleString() : "— (mock)"}</dd>
-                  <dt className="text-[var(--ink-2)]">Model</dt>
-                  <dd className="truncate" title={run.telemetry.find((c) => c.model)?.model}>
-                    {run.telemetry.find((c) => c.model)?.model?.split("/").pop() ?? "—"}
-                  </dd>
-                </dl>
-                <p className="mt-3 text-xs text-[var(--ink-2)]">
-                  Every answer is validated against a JSON schema. Built with Claude Code through Fireworks Nexus.
-                </p>
-              </Panel>
-            </div>
+      {/* Projects */}
+      <Panel eyebrow="Workspace" title="Recent analyses" right={<Link href="/new" className="btn btn-sm"><Icon name="plus" /> New</Link>}>
+        {rows === null ? (
+          <div className="py-6"><Spinner label="Loading projects…" /></div>
+        ) : loadError ? (
+          <Callout tone="info" title="The analysis server is not reachable from here">
+            {loadError} You can still explore the{" "}
+            <Link href={workspaceHref(OFFLINE_DEMO_JOB)}>bundled illustrative demo</Link> — it runs entirely in your browser.
+          </Callout>
+        ) : rows.length === 0 ? (
+          <div className="flex flex-col items-start gap-3 py-4 text-sm text-[var(--ink-2)] sm:flex-row sm:items-center sm:justify-between">
+            <span>No analyses yet. Start with your website or a product list — the first run takes a minute or two.</span>
+            <Link href="/new" className="btn btn-primary btn-sm">Start the first analysis</Link>
           </div>
-        </>
-      )}
+        ) : (
+          <ul className="divide-y divide-[var(--line)]">
+            {rows.map(({ project, job }) => <ProjectRow key={project.id} project={project} job={job} />)}
+          </ul>
+        )}
+      </Panel>
     </div>
+  );
+}
+
+function ProjectRow({ project, job }: Row) {
+  const name = project.company?.name ?? project.website_url ?? "Untitled producer";
+  const products = project.company?.products ?? [];
+  const status = job?.status;
+  const pctDone = job && job.progress.total ? Math.round((100 * (job.progress.done + job.progress.failed)) / job.progress.total) : 0;
+  const statusCls = status === "completed" ? "b-verified" : status === "failed" ? "b-rejected" : status ? "b-unknown" : "b-neutral";
+  const inner = (
+    <div className="flex flex-col gap-2 py-3.5 sm:flex-row sm:items-center sm:gap-4">
+      <div className="min-w-0 flex-1">
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="truncate font-medium">{name}</span>
+          {project.company?.is_illustrative && <span className="badge b-inferred">Illustrative</span>}
+          {job && <span className={`badge ${job.mode === "live" ? "b-ink" : "b-neutral"}`}>{job.mode}</span>}
+        </div>
+        <div className="mt-0.5 truncate text-[13px] text-[var(--ink-2)]">
+          {products.length ? products.map((p) => p.name).join(" · ") : project.website_url ? `Website: ${project.website_url}` : "No products yet"}
+        </div>
+      </div>
+      <div className="flex items-center gap-3 text-[13px] text-[var(--ink-3)]">
+        {status && (status === "running" || status === "queued") ? (
+          <span className="flex items-center gap-2"><span className="badge b-unknown"><span className="anim-pulse h-1.5 w-1.5 rounded-full bg-[var(--ai)]" />{pctDone}%</span></span>
+        ) : status ? (
+          <span className={`badge ${statusCls}`}>{status}</span>
+        ) : (
+          <span className="badge b-neutral">no job</span>
+        )}
+        <span className="whitespace-nowrap">{relative(project.created_at)}</span>
+        {job && <Icon name="arrow" className="hidden text-[var(--ink-3)] sm:block" />}
+      </div>
+    </div>
+  );
+  return (
+    <li>
+      {job ? (
+        <Link href={workspaceHref(job.id)} className="-mx-2 block rounded-md px-2 hover:bg-[var(--paper-2)]">{inner}</Link>
+      ) : (
+        <div className="-mx-2 px-2">{inner}</div>
+      )}
+    </li>
   );
 }

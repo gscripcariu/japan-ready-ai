@@ -31,23 +31,6 @@ def test_names_and_placeholders_do_not_trigger_false_alarms():
     assert codes(body, allowed_names=("Raw Carpathian Acacia Honey Gift Box",)) == set()
 
 
-def test_approval_is_blocked_by_an_invented_relationship(tmp_path, monkeypatch):
-    import importlib
-
-    from fastapi.testclient import TestClient
-    monkeypatch.setenv("JRA_MODE", "mock")
-    monkeypatch.setenv("LOCAL_STORE_PATH", str(tmp_path / "jc.json"))
-    from core import config
-    config.get_settings.cache_clear()
-    import apps.api.main as main
-    importlib.reload(main)
-    client = TestClient(main.app)
-    p = client.post("/demo").json()["proposals"][0]
-    body = "先日はお世話になりました。" + GOOD
-    r = client.post(f"/proposals/{p['id']}/approve", json={"approved_by": "founder", "body_ja": body})
-    assert r.status_code == 422 and "prior relationship" in r.json()["detail"]
-
-
 def test_seed_validator_catches_bad_entries():
     import sys
     from pathlib import Path

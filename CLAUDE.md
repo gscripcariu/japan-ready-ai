@@ -19,4 +19,4 @@ producers find Japanese buyers. Read `docs/PRODUCT_BRIEF.md` and `docs/ARCHITECT
 - Small, focused changes; reference the ticket ID from `docs/EXECUTION_PLAN.md` in commit messages.
 
 ## Useful commands
-make test · make eval · make api · make web · python scripts/export_demo_run.py
+make test · make eval · make api · make web · python scripts/export_demo_workspace.py

@@ -1,0 +1,3327 @@
+{
+ "project": {
+  "id": "prj_demo",
+  "created_at": "2026-12-20T13:28:25.406403Z",
+  "company": {
+   "name": "Carpathia Craft Foods (illustrative)",
+   "country": "Romania",
+   "sector": "Premium food",
+   "description": "Illustrative family producer of raw acacia honey from the Carpathian foothills, selling in Romania and Germany and seeking a first importer in Japan.",
+   "website": null,
+   "export_objectives": "Sign one Japanese importer or distributor for a 2027 gift-season test order.",
+   "is_illustrative": true,
+   "products": [
+    {
+     "name": "Raw Carpathian Acacia Honey 250 g",
+     "description": "Single-origin raw acacia honey, slow to crystallise, glass jar, batch-traceable.",
+     "category": "honey",
+     "certifications": [
+      "HACCP (to confirm)"
+     ],
+     "price_range_eur": "EXW 6–8 € per jar (to confirm)",
+     "shelf_life": "24 months",
+     "min_order_quantity": "1 pallet (to confirm)",
+     "packaging": "250 g glass jar, gift box option"
+    },
+    {
+     "name": "Carpathian Linden Honey 400 g",
+     "description": "Raw linden (tei) honey with a minty, floral finish; glass jar; batch-traceable.",
+     "category": "honey",
+     "certifications": [
+      "HACCP (to confirm)"
+     ],
+     "price_range_eur": "EXW 7–9 € per jar (to confirm)",
+     "shelf_life": "24 months",
+     "min_order_quantity": null,
+     "packaging": "400 g glass jar"
+    }
+   ]
+  },
+  "website_url": null,
+  "settings": {
+   "max_prospects": 12,
+   "top_proposals": 3,
+   "fx_eur_jpy": 160.0,
+   "target_channels": [],
+   "language": "en"
+  },
+  "job_ids": [
+   "job_2ee01ad246e7"
+  ]
+ },
+ "job": {
+  "id": "demo",
+  "project_id": "prj_demo",
+  "mode": "mock",
+  "status": "completed",
+  "created_at": "2026-12-20T13:28:25.406716Z",
+  "updated_at": "2026-12-20T13:28:25.605546Z",
+  "finished_at": "2026-12-20T13:28:25.605546Z",
+  "progress": {
+   "total": 29,
+   "done": 29,
+   "failed": 0,
+   "running": 0,
+   "pending": 0
+  },
+  "error": null
+ },
+ "tasks": [
+  {
+   "key": "intake",
+   "kind": "intake",
+   "agent": "Intake Agent",
+   "status": "done",
+   "deps": [],
+   "detail": "Carpathia Craft Foods (illustrative): 2 product(s) — illustrative",
+   "duration_ms": 1
+  },
+  {
+   "key": "product:p1",
+   "kind": "product",
+   "agent": "Product Analyst",
+   "status": "done",
+   "deps": [
+    "intake"
+   ],
+   "detail": "Readiness 85/100, 4 regulatory flags",
+   "duration_ms": 3
+  },
+  {
+   "key": "regulatory:p1",
+   "kind": "regulatory",
+   "agent": "Regulatory Navigator",
+   "status": "done",
+   "deps": [
+    "product:p1"
+   ],
+   "detail": "12 regulatory topics, 2 blocker(s) — Honey & bee products",
+   "duration_ms": 2
+  },
+  {
+   "key": "market:p1",
+   "kind": "market",
+   "agent": "Market Intelligence",
+   "status": "done",
+   "deps": [
+    "product:p1"
+   ],
+   "detail": "2 observations (0 verified)",
+   "duration_ms": 4
+  },
+  {
+   "key": "pricing:p1",
+   "kind": "pricing",
+   "agent": "Pricing Strategist",
+   "status": "done",
+   "deps": [
+    "product:p1"
+   ],
+   "detail": "Shelf ≈ ¥3,672 (×3.28 EXW)",
+   "duration_ms": 9
+  },
+  {
+   "key": "specsheet:p1",
+   "kind": "specsheet",
+   "agent": "Spec-Sheet Writer",
+   "status": "done",
+   "deps": [
+    "product:p1",
+    "regulatory:p1"
+   ],
+   "detail": "9 fields provided, 8 to confirm",
+   "duration_ms": 5
+  },
+  {
+   "key": "product:p2",
+   "kind": "product",
+   "agent": "Product Analyst",
+   "status": "done",
+   "deps": [
+    "intake"
+   ],
+   "detail": "Readiness 85/100, 4 regulatory flags",
+   "duration_ms": 1
+  },
+  {
+   "key": "regulatory:p2",
+   "kind": "regulatory",
+   "agent": "Regulatory Navigator",
+   "status": "done",
+   "deps": [
+    "product:p2"
+   ],
+   "detail": "12 regulatory topics, 2 blocker(s) — Honey & bee products",
+   "duration_ms": 5
+  },
+  {
+   "key": "market:p2",
+   "kind": "market",
+   "agent": "Market Intelligence",
+   "status": "done",
+   "deps": [
+    "product:p2"
+   ],
+   "detail": "2 observations (0 verified)",
+   "duration_ms": 3
+  },
+  {
+   "key": "pricing:p2",
+   "kind": "pricing",
+   "agent": "Pricing Strategist",
+   "status": "done",
+   "deps": [
+    "product:p2"
+   ],
+   "detail": "Shelf ≈ ¥4,068 (×3.18 EXW)",
+   "duration_ms": 1
+  },
+  {
+   "key": "specsheet:p2",
+   "kind": "specsheet",
+   "agent": "Spec-Sheet Writer",
+   "status": "done",
+   "deps": [
+    "product:p2",
+    "regulatory:p2"
+   ],
+   "detail": "8 fields provided, 9 to confirm",
+   "duration_ms": 3
+  },
+  {
+   "key": "discovery",
+   "kind": "discovery",
+   "agent": "Buyer Discovery",
+   "status": "done",
+   "deps": [
+    "product:p1"
+   ],
+   "detail": "5 candidates (5 illustrative) via mock",
+   "duration_ms": 4
+  },
+  {
+   "key": "dossier:pr_demo_a",
+   "kind": "dossier",
+   "agent": "Buyer Intelligence",
+   "status": "done",
+   "deps": [
+    "discovery"
+   ],
+   "detail": "4/6 claims verified",
+   "duration_ms": 4
+  },
+  {
+   "key": "match:pr_demo_a",
+   "kind": "match",
+   "agent": "Fit Scoring",
+   "status": "done",
+   "deps": [
+    "dossier:pr_demo_a",
+    "product:p1"
+   ],
+   "detail": "Score 87.1 — high",
+   "duration_ms": 3
+  },
+  {
+   "key": "dossier:pr_demo_b",
+   "kind": "dossier",
+   "agent": "Buyer Intelligence",
+   "status": "done",
+   "deps": [
+    "discovery"
+   ],
+   "detail": "3/5 claims verified",
+   "duration_ms": 11
+  },
+  {
+   "key": "match:pr_demo_b",
+   "kind": "match",
+   "agent": "Fit Scoring",
+   "status": "done",
+   "deps": [
+    "dossier:pr_demo_b",
+    "product:p1"
+   ],
+   "detail": "Score 81.0 — high",
+   "duration_ms": 9
+  },
+  {
+   "key": "dossier:pr_demo_c",
+   "kind": "dossier",
+   "agent": "Buyer Intelligence",
+   "status": "done",
+   "deps": [
+    "discovery"
+   ],
+   "detail": "3/5 claims verified",
+   "duration_ms": 7
+  },
+  {
+   "key": "match:pr_demo_c",
+   "kind": "match",
+   "agent": "Fit Scoring",
+   "status": "done",
+   "deps": [
+    "dossier:pr_demo_c",
+    "product:p1"
+   ],
+   "detail": "Score 75.9 — medium",
+   "duration_ms": 8
+  },
+  {
+   "key": "dossier:pr_demo_d",
+   "kind": "dossier",
+   "agent": "Buyer Intelligence",
+   "status": "done",
+   "deps": [
+    "discovery"
+   ],
+   "detail": "2/4 claims verified",
+   "duration_ms": 8
+  },
+  {
+   "key": "match:pr_demo_d",
+   "kind": "match",
+   "agent": "Fit Scoring",
+   "status": "done",
+   "deps": [
+    "dossier:pr_demo_d",
+    "product:p1"
+   ],
+   "detail": "Score 68.0 — medium",
+   "duration_ms": 8
+  },
+  {
+   "key": "dossier:pr_demo_e",
+   "kind": "dossier",
+   "agent": "Buyer Intelligence",
+   "status": "done",
+   "deps": [
+    "discovery"
+   ],
+   "detail": "1/3 claims verified",
+   "duration_ms": 4
+  },
+  {
+   "key": "match:pr_demo_e",
+   "kind": "match",
+   "agent": "Fit Scoring",
+   "status": "done",
+   "deps": [
+    "dossier:pr_demo_e",
+    "product:p1"
+   ],
+   "detail": "Score 58.4 — review",
+   "duration_ms": 2
+  },
+  {
+   "key": "shortlist",
+   "kind": "shortlist",
+   "agent": "Shortlist Strategist",
+   "status": "done",
+   "deps": [
+    "match:pr_demo_a",
+    "match:pr_demo_b",
+    "match:pr_demo_c",
+    "match:pr_demo_d",
+    "match:pr_demo_e"
+   ],
+   "detail": "3 shortlisted of 5 scored",
+   "duration_ms": 3
+  },
+  {
+   "key": "proposal:pr_demo_a",
+   "kind": "proposal",
+   "agent": "Japanese Proposal Writer",
+   "status": "done",
+   "deps": [
+    "shortlist",
+    "specsheet:p1"
+   ],
+   "detail": "4 placeholders, 0 language checks — human approval required",
+   "duration_ms": 8
+  },
+  {
+   "key": "proposal:pr_demo_b",
+   "kind": "proposal",
+   "agent": "Japanese Proposal Writer",
+   "status": "done",
+   "deps": [
+    "shortlist",
+    "specsheet:p1"
+   ],
+   "detail": "4 placeholders, 0 language checks — human approval required",
+   "duration_ms": 4
+  },
+  {
+   "key": "proposal:pr_demo_c",
+   "kind": "proposal",
+   "agent": "Japanese Proposal Writer",
+   "status": "done",
+   "deps": [
+    "shortlist",
+    "specsheet:p1"
+   ],
+   "detail": "4 placeholders, 0 language checks — human approval required",
+   "duration_ms": 9
+  },
+  {
+   "key": "followup",
+   "kind": "followup",
+   "agent": "Follow-up Planner",
+   "status": "done",
+   "deps": [
+    "proposal:pr_demo_a",
+    "proposal:pr_demo_b",
+    "proposal:pr_demo_c"
+   ],
+   "detail": "18 steps for 3 prospect(s)",
+   "duration_ms": 3
+  },
+  {
+   "key": "qa",
+   "kind": "qa",
+   "agent": "Evidence Auditor",
+   "status": "done",
+   "deps": [
+    "intake",
+    "discovery",
+    "shortlist",
+    "followup",
+    "product:p1",
+    "regulatory:p1",
+    "market:p1",
+    "pricing:p1",
+    "specsheet:p1",
+    "product:p2",
+    "regulatory:p2",
+    "market:p2",
+    "pricing:p2",
+    "specsheet:p2",
+    "dossier:pr_demo_a",
+    "match:pr_demo_a",
+    "dossier:pr_demo_b",
+    "match:pr_demo_b",
+    "dossier:pr_demo_c",
+    "match:pr_demo_c",
+    "dossier:pr_demo_d",
+    "match:pr_demo_d",
+    "dossier:pr_demo_e",
+    "match:pr_demo_e",
+    "proposal:pr_demo_a",
+    "proposal:pr_demo_b",
+    "proposal:pr_demo_c"
+   ],
+   "detail": "QA pass_with_flags — 13 verified, 7 unknown, 0 rejected",
+   "duration_ms": 7
+  },
+  {
+   "key": "report",
+   "kind": "report",
+   "agent": "Report Writer",
+   "status": "done",
+   "deps": [
+    "qa"
+   ],
+   "detail": "445 lines of Markdown",
+   "duration_ms": 3
+  }
+ ],
+ "events": [
+  {
+   "job_id": "job_2ee01ad246e7",
+   "seq": 1,
+   "at": "2026-12-20T13:28:25.407670Z",
+   "level": "info",
+   "agent": "Orchestrator",
+   "task_key": null,
+   "message": "Job queued in mock mode with 1 initial task(s)."
+  },
+  {
+   "job_id": "job_2ee01ad246e7",
+   "seq": 2,
+   "at": "2026-12-20T13:28:25.408096Z",
+   "level": "info",
+   "agent": "Orchestrator",
+   "task_key": null,
+   "message": "Job started."
+  },
+  {
+   "job_id": "job_2ee01ad246e7",
+   "seq": 3,
+   "at": "2026-12-20T13:28:25.408477Z",
+   "level": "info",
+   "agent": "Intake Agent",
+   "task_key": "intake",
+   "message": "Started intake"
+  },
+  {
+   "job_id": "job_2ee01ad246e7",
+   "seq": 4,
+   "at": "2026-12-20T13:28:25.410338Z",
+   "level": "info",
+   "agent": "Intake Agent",
+   "task_key": "intake",
+   "message": "intake planned 11 new task(s)."
+  },
+  {
+   "job_id": "job_2ee01ad246e7",
+   "seq": 5,
+   "at": "2026-12-20T13:28:25.411590Z",
+   "level": "info",
+   "agent": "Intake Agent",
+   "task_key": "intake",
+   "message": "Finished intake in 1 ms — Carpathia Craft Foods (illustrative): 2 product(s) — illustrative"
+  },
+  {
+   "job_id": "job_2ee01ad246e7",
+   "seq": 6,
+   "at": "2026-12-20T13:28:25.414213Z",
+   "level": "info",
+   "agent": "Product Analyst",
+   "task_key": "product:p1",
+   "message": "Started product:p1"
+  },
+  {
+   "job_id": "job_2ee01ad246e7",
+   "seq": 7,
+   "at": "2026-12-20T13:28:25.415323Z",
+   "level": "info",
+   "agent": "Product Analyst",
+   "task_key": "product:p2",
+   "message": "Started product:p2"
+  },
+  {
+   "job_id": "job_2ee01ad246e7",
+   "seq": 8,
+   "at": "2026-12-20T13:28:25.417371Z",
+   "level": "info",
+   "agent": "Product Analyst",
+   "task_key": "product:p2",
+   "message": "Carpathian Linden Honey 400 g: readiness 85/100, 1 gap(s)."
+  },
+  {
+   "job_id": "job_2ee01ad246e7",
+   "seq": 9,
+   "at": "2026-12-20T13:28:25.416588Z",
+   "level": "info",
+   "agent": "Product Analyst",
+   "task_key": "product:p1",
+   "message": "Raw Carpathian Acacia Honey 250 g: readiness 85/100, 1 gap(s)."
+  },
+  {
+   "job_id": "job_2ee01ad246e7",
+   "seq": 10,
+   "at": "2026-12-20T13:28:25.420344Z",
+   "level": "info",
+   "agent": "Product Analyst",
+   "task_key": "product:p2",
+   "message": "Finished product:p2 in 1 ms — Readiness 85/100, 4 regulatory flags"
+  },
+  {
+   "job_id": "job_2ee01ad246e7",
+   "seq": 11,
+   "at": "2026-12-20T13:28:25.418917Z",
+   "level": "info",
+   "agent": "Product Analyst",
+   "task_key": "product:p1",
+   "message": "Finished product:p1 in 3 ms — Readiness 85/100, 4 regulatory flags"
+  },
+  {
+   "job_id": "job_2ee01ad246e7",
+   "seq": 12,
+   "at": "2026-12-20T13:28:25.422040Z",
+   "level": "info",
+   "agent": "Regulatory Navigator",
+   "task_key": "regulatory:p1",
+   "message": "Started regulatory:p1"
+  },
+  {
+   "job_id": "job_2ee01ad246e7",
+   "seq": 13,
+   "at": "2026-12-20T13:28:25.422716Z",
+   "level": "info",
+   "agent": "Market Intelligence",
+   "task_key": "market:p1",
+   "message": "Started market:p1"
+  },
+  {
+   "job_id": "job_2ee01ad246e7",
+   "seq": 14,
+   "at": "2026-12-20T13:28:25.424641Z",
+   "level": "info",
+   "agent": "Regulatory Navigator",
+   "task_key": "regulatory:p1",
+   "message": "Raw Carpathian Acacia Honey 250 g: 12 topics (2 blocker) for Honey & bee products."
+  },
+  {
+   "job_id": "job_2ee01ad246e7",
+   "seq": 15,
+   "at": "2026-12-20T13:28:25.424060Z",
+   "level": "info",
+   "agent": "Pricing Strategist",
+   "task_key": "pricing:p1",
+   "message": "Started pricing:p1"
+  },
+  {
+   "job_id": "job_2ee01ad246e7",
+   "seq": 16,
+   "at": "2026-12-20T13:28:25.425893Z",
+   "level": "info",
+   "agent": "Market Intelligence",
+   "task_key": "market:p1",
+   "message": "Raw Carpathian Acacia Honey 250 g: 2 observation(s), 0 verified."
+  },
+  {
+   "job_id": "job_2ee01ad246e7",
+   "seq": 17,
+   "at": "2026-12-20T13:28:25.430903Z",
+   "level": "info",
+   "agent": "Market Intelligence",
+   "task_key": "market:p1",
+   "message": "Finished market:p1 in 4 ms — 2 observations (0 verified)"
+  },
+  {
+   "job_id": "job_2ee01ad246e7",
+   "seq": 18,
+   "at": "2026-12-20T13:28:25.427333Z",
+   "level": "info",
+   "agent": "Regulatory Navigator",
+   "task_key": "regulatory:p1",
+   "message": "Finished regulatory:p1 in 2 ms — 12 regulatory topics, 2 blocker(s) — Honey & bee products"
+  },
+  {
+   "job_id": "job_2ee01ad246e7",
+   "seq": 19,
+   "at": "2026-12-20T13:28:25.433490Z",
+   "level": "info",
+   "agent": "Regulatory Navigator",
+   "task_key": "regulatory:p2",
+   "message": "Started regulatory:p2"
+  },
+  {
+   "job_id": "job_2ee01ad246e7",
+   "seq": 20,
+   "at": "2026-12-20T13:28:25.434118Z",
+   "level": "info",
+   "agent": "Pricing Strategist",
+   "task_key": "pricing:p1",
+   "message": "Raw Carpathian Acacia Honey 250 g: landed ¥1,492, shelf ≈ ¥3,672 (×3.28 EXW)"
+  },
+  {
+   "job_id": "job_2ee01ad246e7",
+   "seq": 21,
+   "at": "2026-12-20T13:28:25.436679Z",
+   "level": "info",
+   "agent": "Pricing Strategist",
+   "task_key": "pricing:p1",
+   "message": "Finished pricing:p1 in 9 ms — Shelf ≈ ¥3,672 (×3.28 EXW)"
+  },
+  {
+   "job_id": "job_2ee01ad246e7",
+   "seq": 22,
+   "at": "2026-12-20T13:28:25.439272Z",
+   "level": "info",
+   "agent": "Regulatory Navigator",
+   "task_key": "regulatory:p2",
+   "message": "Carpathian Linden Honey 400 g: 12 topics (2 blocker) for Honey & bee products."
+  },
+  {
+   "job_id": "job_2ee01ad246e7",
+   "seq": 23,
+   "at": "2026-12-20T13:28:25.441234Z",
+   "level": "info",
+   "agent": "Regulatory Navigator",
+   "task_key": "regulatory:p2",
+   "message": "Finished regulatory:p2 in 5 ms — 12 regulatory topics, 2 blocker(s) — Honey & bee products"
+  },
+  {
+   "job_id": "job_2ee01ad246e7",
+   "seq": 24,
+   "at": "2026-12-20T13:28:25.443574Z",
+   "level": "info",
+   "agent": "Spec-Sheet Writer",
+   "task_key": "specsheet:p1",
+   "message": "Started specsheet:p1"
+  },
+  {
+   "job_id": "job_2ee01ad246e7",
+   "seq": 25,
+   "at": "2026-12-20T13:28:25.445143Z",
+   "level": "info",
+   "agent": "Market Intelligence",
+   "task_key": "market:p2",
+   "message": "Started market:p2"
+  },
+  {
+   "job_id": "job_2ee01ad246e7",
+   "seq": 26,
+   "at": "2026-12-20T13:28:25.447730Z",
+   "level": "info",
+   "agent": "Market Intelligence",
+   "task_key": "market:p2",
+   "message": "Carpathian Linden Honey 400 g: 2 observation(s), 0 verified."
+  },
+  {
+   "job_id": "job_2ee01ad246e7",
+   "seq": 27,
+   "at": "2026-12-20T13:28:25.448569Z",
+   "level": "info",
+   "agent": "Spec-Sheet Writer",
+   "task_key": "specsheet:p1",
+   "message": "Raw Carpathian Acacia Honey 250 g: 商品規格書 with 9 provided / 8 要確認 field(s)."
+  },
+  {
+   "job_id": "job_2ee01ad246e7",
+   "seq": 28,
+   "at": "2026-12-20T13:28:25.449699Z",
+   "level": "info",
+   "agent": "Market Intelligence",
+   "task_key": "market:p2",
+   "message": "Finished market:p2 in 3 ms — 2 observations (0 verified)"
+  },
+  {
+   "job_id": "job_2ee01ad246e7",
+   "seq": 29,
+   "at": "2026-12-20T13:28:25.450969Z",
+   "level": "info",
+   "agent": "Spec-Sheet Writer",
+   "task_key": "specsheet:p1",
+   "message": "Finished specsheet:p1 in 5 ms — 9 fields provided, 8 to confirm"
+  },
+  {
+   "job_id": "job_2ee01ad246e7",
+   "seq": 30,
+   "at": "2026-12-20T13:28:25.454083Z",
+   "level": "info",
+   "agent": "Pricing Strategist",
+   "task_key": "pricing:p2",
+   "message": "Started pricing:p2"
+  },
+  {
+   "job_id": "job_2ee01ad246e7",
+   "seq": 31,
+   "at": "2026-12-20T13:28:25.455044Z",
+   "level": "info",
+   "agent": "Spec-Sheet Writer",
+   "task_key": "specsheet:p2",
+   "message": "Started specsheet:p2"
+  },
+  {
+   "job_id": "job_2ee01ad246e7",
+   "seq": 32,
+   "at": "2026-12-20T13:28:25.455794Z",
+   "level": "info",
+   "agent": "Pricing Strategist",
+   "task_key": "pricing:p2",
+   "message": "Carpathian Linden Honey 400 g: landed ¥1,653, shelf ≈ ¥4,068 (×3.18 EXW)"
+  },
+  {
+   "job_id": "job_2ee01ad246e7",
+   "seq": 33,
+   "at": "2026-12-20T13:28:25.458276Z",
+   "level": "info",
+   "agent": "Pricing Strategist",
+   "task_key": "pricing:p2",
+   "message": "Finished pricing:p2 in 1 ms — Shelf ≈ ¥4,068 (×3.18 EXW)"
+  },
+  {
+   "job_id": "job_2ee01ad246e7",
+   "seq": 34,
+   "at": "2026-12-20T13:28:25.459512Z",
+   "level": "info",
+   "agent": "Spec-Sheet Writer",
+   "task_key": "specsheet:p2",
+   "message": "Carpathian Linden Honey 400 g: 商品規格書 with 8 provided / 9 要確認 field(s)."
+  },
+  {
+   "job_id": "job_2ee01ad246e7",
+   "seq": 35,
+   "at": "2026-12-20T13:28:25.460812Z",
+   "level": "info",
+   "agent": "Spec-Sheet Writer",
+   "task_key": "specsheet:p2",
+   "message": "Finished specsheet:p2 in 3 ms — 8 fields provided, 9 to confirm"
+  },
+  {
+   "job_id": "job_2ee01ad246e7",
+   "seq": 36,
+   "at": "2026-12-20T13:28:25.462507Z",
+   "level": "info",
+   "agent": "Buyer Discovery",
+   "task_key": "discovery",
+   "message": "Started discovery"
+  },
+  {
+   "job_id": "job_2ee01ad246e7",
+   "seq": 37,
+   "at": "2026-12-20T13:28:25.465005Z",
+   "level": "info",
+   "agent": "Buyer Discovery",
+   "task_key": "discovery",
+   "message": "5 candidate(s) from mock, 5 illustrative"
+  },
+  {
+   "job_id": "job_2ee01ad246e7",
+   "seq": 38,
+   "at": "2026-12-20T13:28:25.467563Z",
+   "level": "info",
+   "agent": "Buyer Discovery",
+   "task_key": "discovery",
+   "message": "discovery planned 11 new task(s)."
+  },
+  {
+   "job_id": "job_2ee01ad246e7",
+   "seq": 39,
+   "at": "2026-12-20T13:28:25.469456Z",
+   "level": "info",
+   "agent": "Buyer Discovery",
+   "task_key": "discovery",
+   "message": "Finished discovery in 4 ms — 5 candidates (5 illustrative) via mock"
+  },
+  {
+   "job_id": "job_2ee01ad246e7",
+   "seq": 40,
+   "at": "2026-12-20T13:28:25.473202Z",
+   "level": "info",
+   "agent": "Buyer Intelligence",
+   "task_key": "dossier:pr_demo_a",
+   "message": "Started dossier:pr_demo_a"
+  },
+  {
+   "job_id": "job_2ee01ad246e7",
+   "seq": 41,
+   "at": "2026-12-20T13:28:25.474536Z",
+   "level": "info",
+   "agent": "Buyer Intelligence",
+   "task_key": "dossier:pr_demo_b",
+   "message": "Started dossier:pr_demo_b"
+  },
+  {
+   "job_id": "job_2ee01ad246e7",
+   "seq": 42,
+   "at": "2026-12-20T13:28:25.476589Z",
+   "level": "info",
+   "agent": "Buyer Intelligence",
+   "task_key": "dossier:pr_demo_c",
+   "message": "Started dossier:pr_demo_c"
+  },
+  {
+   "job_id": "job_2ee01ad246e7",
+   "seq": 43,
+   "at": "2026-12-20T13:28:25.477317Z",
+   "level": "info",
+   "agent": "Buyer Intelligence",
+   "task_key": "dossier:pr_demo_a",
+   "message": "Illustrative Prospect A: 6 claim(s), 4 verified"
+  },
+  {
+   "job_id": "job_2ee01ad246e7",
+   "seq": 44,
+   "at": "2026-12-20T13:28:25.479882Z",
+   "level": "info",
+   "agent": "Buyer Intelligence",
+   "task_key": "dossier:pr_demo_d",
+   "message": "Started dossier:pr_demo_d"
+  },
+  {
+   "job_id": "job_2ee01ad246e7",
+   "seq": 45,
+   "at": "2026-12-20T13:28:25.481518Z",
+   "level": "info",
+   "agent": "Buyer Intelligence",
+   "task_key": "dossier:pr_demo_a",
+   "message": "Finished dossier:pr_demo_a in 4 ms — 4/6 claims verified"
+  },
+  {
+   "job_id": "job_2ee01ad246e7",
+   "seq": 46,
+   "at": "2026-12-20T13:28:25.484576Z",
+   "level": "info",
+   "agent": "Buyer Intelligence",
+   "task_key": "dossier:pr_demo_c",
+   "message": "Illustrative Prospect C: 5 claim(s), 3 verified"
+  },
+  {
+   "job_id": "job_2ee01ad246e7",
+   "seq": 47,
+   "at": "2026-12-20T13:28:25.483318Z",
+   "level": "info",
+   "agent": "Buyer Intelligence",
+   "task_key": "dossier:pr_demo_b",
+   "message": "Illustrative Prospect B: 5 claim(s), 3 verified"
+  },
+  {
+   "job_id": "job_2ee01ad246e7",
+   "seq": 48,
+   "at": "2026-12-20T13:28:25.486151Z",
+   "level": "info",
+   "agent": "Buyer Intelligence",
+   "task_key": "dossier:pr_demo_d",
+   "message": "Illustrative Prospect D: 4 claim(s), 2 verified"
+  },
+  {
+   "job_id": "job_2ee01ad246e7",
+   "seq": 49,
+   "at": "2026-12-20T13:28:25.488761Z",
+   "level": "info",
+   "agent": "Buyer Intelligence",
+   "task_key": "dossier:pr_demo_c",
+   "message": "Finished dossier:pr_demo_c in 7 ms — 3/5 claims verified"
+  },
+  {
+   "job_id": "job_2ee01ad246e7",
+   "seq": 50,
+   "at": "2026-12-20T13:28:25.490341Z",
+   "level": "info",
+   "agent": "Buyer Intelligence",
+   "task_key": "dossier:pr_demo_b",
+   "message": "Finished dossier:pr_demo_b in 11 ms — 3/5 claims verified"
+  },
+  {
+   "job_id": "job_2ee01ad246e7",
+   "seq": 51,
+   "at": "2026-12-20T13:28:25.492049Z",
+   "level": "info",
+   "agent": "Buyer Intelligence",
+   "task_key": "dossier:pr_demo_d",
+   "message": "Finished dossier:pr_demo_d in 8 ms — 2/4 claims verified"
+  },
+  {
+   "job_id": "job_2ee01ad246e7",
+   "seq": 52,
+   "at": "2026-12-20T13:28:25.495682Z",
+   "level": "info",
+   "agent": "Fit Scoring",
+   "task_key": "match:pr_demo_a",
+   "message": "Started match:pr_demo_a"
+  },
+  {
+   "job_id": "job_2ee01ad246e7",
+   "seq": 53,
+   "at": "2026-12-20T13:28:25.498558Z",
+   "level": "info",
+   "agent": "Fit Scoring",
+   "task_key": "match:pr_demo_a",
+   "message": "Illustrative Prospect A: 87.1 (high)"
+  },
+  {
+   "job_id": "job_2ee01ad246e7",
+   "seq": 54,
+   "at": "2026-12-20T13:28:25.501047Z",
+   "level": "info",
+   "agent": "Fit Scoring",
+   "task_key": "match:pr_demo_b",
+   "message": "Started match:pr_demo_b"
+  },
+  {
+   "job_id": "job_2ee01ad246e7",
+   "seq": 55,
+   "at": "2026-12-20T13:28:25.502536Z",
+   "level": "info",
+   "agent": "Fit Scoring",
+   "task_key": "match:pr_demo_c",
+   "message": "Started match:pr_demo_c"
+  },
+  {
+   "job_id": "job_2ee01ad246e7",
+   "seq": 56,
+   "at": "2026-12-20T13:28:25.505086Z",
+   "level": "info",
+   "agent": "Fit Scoring",
+   "task_key": "match:pr_demo_d",
+   "message": "Started match:pr_demo_d"
+  },
+  {
+   "job_id": "job_2ee01ad246e7",
+   "seq": 57,
+   "at": "2026-12-20T13:28:25.506199Z",
+   "level": "info",
+   "agent": "Fit Scoring",
+   "task_key": "match:pr_demo_a",
+   "message": "Finished match:pr_demo_a in 3 ms — Score 87.1 — high"
+  },
+  {
+   "job_id": "job_2ee01ad246e7",
+   "seq": 58,
+   "at": "2026-12-20T13:28:25.508017Z",
+   "level": "info",
+   "agent": "Fit Scoring",
+   "task_key": "match:pr_demo_b",
+   "message": "Illustrative Prospect B: 81.0 (high)"
+  },
+  {
+   "job_id": "job_2ee01ad246e7",
+   "seq": 59,
+   "at": "2026-12-20T13:28:25.512572Z",
+   "level": "info",
+   "agent": "Fit Scoring",
+   "task_key": "match:pr_demo_c",
+   "message": "Illustrative Prospect C: 75.9 (medium)"
+  },
+  {
+   "job_id": "job_2ee01ad246e7",
+   "seq": 60,
+   "at": "2026-12-20T13:28:25.510279Z",
+   "level": "info",
+   "agent": "Fit Scoring",
+   "task_key": "match:pr_demo_d",
+   "message": "Illustrative Prospect D: 68.0 (medium)"
+  },
+  {
+   "job_id": "job_2ee01ad246e7",
+   "seq": 61,
+   "at": "2026-12-20T13:28:25.517836Z",
+   "level": "info",
+   "agent": "Fit Scoring",
+   "task_key": "match:pr_demo_b",
+   "message": "Finished match:pr_demo_b in 9 ms — Score 81.0 — high"
+  },
+  {
+   "job_id": "job_2ee01ad246e7",
+   "seq": 62,
+   "at": "2026-12-20T13:28:25.521092Z",
+   "level": "info",
+   "agent": "Fit Scoring",
+   "task_key": "match:pr_demo_c",
+   "message": "Finished match:pr_demo_c in 8 ms — Score 75.9 — medium"
+  },
+  {
+   "job_id": "job_2ee01ad246e7",
+   "seq": 63,
+   "at": "2026-12-20T13:28:25.523114Z",
+   "level": "info",
+   "agent": "Fit Scoring",
+   "task_key": "match:pr_demo_d",
+   "message": "Finished match:pr_demo_d in 8 ms — Score 68.0 — medium"
+  },
+  {
+   "job_id": "job_2ee01ad246e7",
+   "seq": 64,
+   "at": "2026-12-20T13:28:25.527063Z",
+   "level": "info",
+   "agent": "Buyer Intelligence",
+   "task_key": "dossier:pr_demo_e",
+   "message": "Started dossier:pr_demo_e"
+  },
+  {
+   "job_id": "job_2ee01ad246e7",
+   "seq": 65,
+   "at": "2026-12-20T13:28:25.531007Z",
+   "level": "info",
+   "agent": "Buyer Intelligence",
+   "task_key": "dossier:pr_demo_e",
+   "message": "Illustrative Prospect E: 3 claim(s), 1 verified"
+  },
+  {
+   "job_id": "job_2ee01ad246e7",
+   "seq": 66,
+   "at": "2026-12-20T13:28:25.533596Z",
+   "level": "info",
+   "agent": "Buyer Intelligence",
+   "task_key": "dossier:pr_demo_e",
+   "message": "Finished dossier:pr_demo_e in 4 ms — 1/3 claims verified"
+  },
+  {
+   "job_id": "job_2ee01ad246e7",
+   "seq": 67,
+   "at": "2026-12-20T13:28:25.536904Z",
+   "level": "info",
+   "agent": "Fit Scoring",
+   "task_key": "match:pr_demo_e",
+   "message": "Started match:pr_demo_e"
+  },
+  {
+   "job_id": "job_2ee01ad246e7",
+   "seq": 68,
+   "at": "2026-12-20T13:28:25.539505Z",
+   "level": "info",
+   "agent": "Fit Scoring",
+   "task_key": "match:pr_demo_e",
+   "message": "Illustrative Prospect E: 58.4 (review)"
+  },
+  {
+   "job_id": "job_2ee01ad246e7",
+   "seq": 69,
+   "at": "2026-12-20T13:28:25.541392Z",
+   "level": "info",
+   "agent": "Fit Scoring",
+   "task_key": "match:pr_demo_e",
+   "message": "Finished match:pr_demo_e in 2 ms — Score 58.4 — review"
+  },
+  {
+   "job_id": "job_2ee01ad246e7",
+   "seq": 70,
+   "at": "2026-12-20T13:28:25.543431Z",
+   "level": "info",
+   "agent": "Shortlist Strategist",
+   "task_key": "shortlist",
+   "message": "Started shortlist"
+  },
+  {
+   "job_id": "job_2ee01ad246e7",
+   "seq": 71,
+   "at": "2026-12-20T13:28:25.545855Z",
+   "level": "info",
+   "agent": "Shortlist Strategist",
+   "task_key": "shortlist",
+   "message": "Top 3 of 5 scored prospect(s) by internal fit score: Illustrative Prospect A 87.1 (high); Illustrative Prospect B 81.0 (high); Illustrative Prospect C 75.9 (medium)."
+  },
+  {
+   "job_id": "job_2ee01ad246e7",
+   "seq": 72,
+   "at": "2026-12-20T13:28:25.547441Z",
+   "level": "info",
+   "agent": "Shortlist Strategist",
+   "task_key": "shortlist",
+   "message": "shortlist planned 6 new task(s)."
+  },
+  {
+   "job_id": "job_2ee01ad246e7",
+   "seq": 73,
+   "at": "2026-12-20T13:28:25.548874Z",
+   "level": "info",
+   "agent": "Shortlist Strategist",
+   "task_key": "shortlist",
+   "message": "Finished shortlist in 3 ms — 3 shortlisted of 5 scored"
+  },
+  {
+   "job_id": "job_2ee01ad246e7",
+   "seq": 74,
+   "at": "2026-12-20T13:28:25.551326Z",
+   "level": "info",
+   "agent": "Japanese Proposal Writer",
+   "task_key": "proposal:pr_demo_a",
+   "message": "Started proposal:pr_demo_a"
+  },
+  {
+   "job_id": "job_2ee01ad246e7",
+   "seq": 75,
+   "at": "2026-12-20T13:28:25.552724Z",
+   "level": "info",
+   "agent": "Japanese Proposal Writer",
+   "task_key": "proposal:pr_demo_b",
+   "message": "Started proposal:pr_demo_b"
+  },
+  {
+   "job_id": "job_2ee01ad246e7",
+   "seq": 76,
+   "at": "2026-12-20T13:28:25.554146Z",
+   "level": "info",
+   "agent": "Japanese Proposal Writer",
+   "task_key": "proposal:pr_demo_c",
+   "message": "Started proposal:pr_demo_c"
+  },
+  {
+   "job_id": "job_2ee01ad246e7",
+   "seq": 77,
+   "at": "2026-12-20T13:28:25.556665Z",
+   "level": "info",
+   "agent": "Japanese Proposal Writer",
+   "task_key": "proposal:pr_demo_b",
+   "message": "Draft for Illustrative Prospect B: 4 placeholder(s), 0 language note(s), 3 simulated objection(s)."
+  },
+  {
+   "job_id": "job_2ee01ad246e7",
+   "seq": 78,
+   "at": "2026-12-20T13:28:25.560545Z",
+   "level": "info",
+   "agent": "Japanese Proposal Writer",
+   "task_key": "proposal:pr_demo_a",
+   "message": "Draft for Illustrative Prospect A: 4 placeholder(s), 0 language note(s), 3 simulated objection(s)."
+  },
+  {
+   "job_id": "job_2ee01ad246e7",
+   "seq": 79,
+   "at": "2026-12-20T13:28:25.562177Z",
+   "level": "info",
+   "agent": "Japanese Proposal Writer",
+   "task_key": "proposal:pr_demo_b",
+   "message": "Finished proposal:pr_demo_b in 4 ms — 4 placeholders, 0 language checks — human approval required"
+  },
+  {
+   "job_id": "job_2ee01ad246e7",
+   "seq": 80,
+   "at": "2026-12-20T13:28:25.565348Z",
+   "level": "info",
+   "agent": "Japanese Proposal Writer",
+   "task_key": "proposal:pr_demo_c",
+   "message": "Draft for Illustrative Prospect C: 4 placeholder(s), 0 language note(s), 3 simulated objection(s)."
+  },
+  {
+   "job_id": "job_2ee01ad246e7",
+   "seq": 81,
+   "at": "2026-12-20T13:28:25.569732Z",
+   "level": "info",
+   "agent": "Japanese Proposal Writer",
+   "task_key": "proposal:pr_demo_c",
+   "message": "Finished proposal:pr_demo_c in 9 ms — 4 placeholders, 0 language checks — human approval required"
+  },
+  {
+   "job_id": "job_2ee01ad246e7",
+   "seq": 82,
+   "at": "2026-12-20T13:28:25.567833Z",
+   "level": "info",
+   "agent": "Japanese Proposal Writer",
+   "task_key": "proposal:pr_demo_a",
+   "message": "Finished proposal:pr_demo_a in 8 ms — 4 placeholders, 0 language checks — human approval required"
+  },
+  {
+   "job_id": "job_2ee01ad246e7",
+   "seq": 83,
+   "at": "2026-12-20T13:28:25.572830Z",
+   "level": "info",
+   "agent": "Follow-up Planner",
+   "task_key": "followup",
+   "message": "Started followup"
+  },
+  {
+   "job_id": "job_2ee01ad246e7",
+   "seq": 84,
+   "at": "2026-12-20T13:28:25.576728Z",
+   "level": "info",
+   "agent": "Follow-up Planner",
+   "task_key": "followup",
+   "message": "Follow-up cadence for 3 prospect(s), 18 step(s)."
+  },
+  {
+   "job_id": "job_2ee01ad246e7",
+   "seq": 85,
+   "at": "2026-12-20T13:28:25.579748Z",
+   "level": "info",
+   "agent": "Follow-up Planner",
+   "task_key": "followup",
+   "message": "Finished followup in 3 ms — 18 steps for 3 prospect(s)"
+  },
+  {
+   "job_id": "job_2ee01ad246e7",
+   "seq": 86,
+   "at": "2026-12-20T13:28:25.582014Z",
+   "level": "info",
+   "agent": "Evidence Auditor",
+   "task_key": "qa",
+   "message": "Started qa"
+  },
+  {
+   "job_id": "job_2ee01ad246e7",
+   "seq": 87,
+   "at": "2026-12-20T13:28:25.589522Z",
+   "level": "info",
+   "agent": "Evidence Auditor",
+   "task_key": "qa",
+   "message": "QA pass_with_flags: 13 verified / 7 unknown / 0 rejected; 0 failing check(s); 14 next action(s)."
+  },
+  {
+   "job_id": "job_2ee01ad246e7",
+   "seq": 88,
+   "at": "2026-12-20T13:28:25.591974Z",
+   "level": "info",
+   "agent": "Evidence Auditor",
+   "task_key": "qa",
+   "message": "Finished qa in 7 ms — QA pass_with_flags — 13 verified, 7 unknown, 0 rejected"
+  },
+  {
+   "job_id": "job_2ee01ad246e7",
+   "seq": 89,
+   "at": "2026-12-20T13:28:25.594862Z",
+   "level": "info",
+   "agent": "Report Writer",
+   "task_key": "report",
+   "message": "Started report"
+  },
+  {
+   "job_id": "job_2ee01ad246e7",
+   "seq": 90,
+   "at": "2026-12-20T13:28:25.599105Z",
+   "level": "info",
+   "agent": "Report Writer",
+   "task_key": "report",
+   "message": "Report written (29,579 characters)."
+  },
+  {
+   "job_id": "job_2ee01ad246e7",
+   "seq": 91,
+   "at": "2026-12-20T13:28:25.601479Z",
+   "level": "info",
+   "agent": "Report Writer",
+   "task_key": "report",
+   "message": "Finished report in 3 ms — 445 lines of Markdown"
+  },
+  {
+   "job_id": "job_2ee01ad246e7",
+   "seq": 92,
+   "at": "2026-12-20T13:28:25.606586Z",
+   "level": "info",
+   "agent": "Orchestrator",
+   "task_key": null,
+   "message": "Job completed: 29/29 tasks done."
+  }
+ ],
+ "company": {
+  "name": "Carpathia Craft Foods (illustrative)",
+  "country": "Romania",
+  "sector": "Premium food",
+  "description": "Illustrative family producer of raw acacia honey from the Carpathian foothills, selling in Romania and Germany and seeking a first importer in Japan.",
+  "website": null,
+  "export_objectives": "Sign one Japanese importer or distributor for a 2027 gift-season test order.",
+  "is_illustrative": true,
+  "products": [
+   {
+    "name": "Raw Carpathian Acacia Honey 250 g",
+    "description": "Single-origin raw acacia honey, slow to crystallise, glass jar, batch-traceable.",
+    "category": "honey",
+    "certifications": [
+     "HACCP (to confirm)"
+    ],
+    "price_range_eur": "EXW 6–8 € per jar (to confirm)",
+    "shelf_life": "24 months",
+    "min_order_quantity": "1 pallet (to confirm)",
+    "packaging": "250 g glass jar, gift box option"
+   },
+   {
+    "name": "Carpathian Linden Honey 400 g",
+    "description": "Raw linden (tei) honey with a minty, floral finish; glass jar; batch-traceable.",
+    "category": "honey",
+    "certifications": [
+     "HACCP (to confirm)"
+    ],
+    "price_range_eur": "EXW 7–9 € per jar (to confirm)",
+    "shelf_life": "24 months",
+    "min_order_quantity": null,
+    "packaging": "400 g glass jar"
+   }
+  ]
+ },
+ "products": [
+  {
+   "key": "p1",
+   "input": {
+    "name": "Raw Carpathian Acacia Honey 250 g",
+    "description": "Single-origin raw acacia honey, slow to crystallise, glass jar, batch-traceable.",
+    "category": "honey",
+    "certifications": [
+     "HACCP (to confirm)"
+    ],
+    "price_range_eur": "EXW 6–8 € per jar (to confirm)",
+    "shelf_life": "24 months",
+    "min_order_quantity": "1 pallet (to confirm)",
+    "packaging": "250 g glass jar, gift box option"
+   },
+   "intel": {
+    "product_name": "Raw Carpathian Acacia Honey 250 g",
+    "key_attributes": [
+     "honey",
+     "HACCP (to confirm)",
+     "250 g glass jar, gift box option"
+    ],
+    "differentiators": [
+     "Origin story: Romania — rare in Japanese retail, a talking point for buyers",
+     "Small-batch, traceable production",
+     "Fits the Japanese premium-gift (ギフト) and specialty-food segments"
+    ],
+    "japan_positioning": "Position Raw Carpathian Acacia Honey 250 g as a traceable, small-batch European specialty from Romania, aimed at specialty importers, department-store food halls and premium e-commerce, emphasising origin, craftsmanship and quality control rather than price.",
+    "target_channels": [
+     "specialty food importer",
+     "department-store food hall",
+     "premium e-commerce"
+    ],
+    "readiness_score": 85,
+    "readiness_gaps": [
+     "No Japanese-language product sheet yet."
+    ],
+    "regulatory_flags": [
+     {
+      "topic": "Import notification under Japan's Food Sanitation Act",
+      "why_it_matters": "Food imports are notified to quarantine stations and may be inspected.",
+      "status": "needs_human_verification"
+     },
+     {
+      "topic": "Japanese-language labelling (Food Labeling Standards)",
+      "why_it_matters": "Ingredients, allergens, importer details and dates must appear in Japanese.",
+      "status": "needs_human_verification"
+     },
+     {
+      "topic": "Tariff treatment and EU-Japan EPA rules of origin",
+      "why_it_matters": "Preferential duty depends on origin documentation.",
+      "status": "needs_human_verification"
+     },
+     {
+      "topic": "Residue limits and permitted additives",
+      "why_it_matters": "Japanese maximum residue limits and additive lists can differ from EU rules.",
+      "status": "needs_human_verification"
+     }
+    ],
+    "assumptions": [
+     "Mock mode: assessment generated from the submitted profile only, without research."
+    ]
+   },
+   "regulatory": {
+    "product_name": "Raw Carpathian Acacia Honey 250 g",
+    "category": "Honey & bee products",
+    "items": [
+     {
+      "topic": "Food Sanitation Act — import notification",
+      "authority": "MHLW (quarantine stations)",
+      "requirement_summary": "Food imported for sale must be notified to an MHLW quarantine station for each consignment; the station can order inspection before the goods are released. The importer files the notification and usually asks the producer for an ingredient and manufacturing-process sheet.",
+      "applies_because": "Raw Carpathian Acacia Honey 250 g would be imported into Japan for sale as food.",
+      "official_source_url": "https://www.mhlw.go.jp/english/topics/importedfoods/",
+      "priority": "blocker",
+      "status": "needs_human_verification"
+     },
+     {
+      "topic": "Japanese labelling — Food Labeling Act / Food Labeling Standards",
+      "authority": "Consumer Affairs Agency",
+      "requirement_summary": "Prepackaged food sold in Japan needs a Japanese label: product name, ingredients and additives, net quantity, best-before or use-by date, storage method, country of origin and the name and address of the importer in Japan; most processed foods also need nutrition facts. The importer normally applies the label, using data supplied by the producer.",
+      "applies_because": "Raw Carpathian Acacia Honey 250 g would be sold to consumers in Japan as prepackaged food.",
+      "official_source_url": "https://www.caa.go.jp/",
+      "priority": "blocker",
+      "status": "needs_human_verification"
+     },
+     {
+      "topic": "Allergen labelling (specified raw materials)",
+      "authority": "Consumer Affairs Agency",
+      "requirement_summary": "Specified allergenic raw materials (for example wheat, buckwheat, egg, milk, peanut, shrimp, crab and walnut) must be declared, and further items are recommended. Japanese conventions for declaring allergens differ from EU rules; provide a full allergen and cross-contact statement.",
+      "applies_because": "Japanese allergen rules apply to all prepackaged food, including Raw Carpathian Acacia Honey 250 g.",
+      "official_source_url": "https://www.caa.go.jp/",
+      "priority": "important",
+      "status": "needs_human_verification"
+     },
+     {
+      "topic": "Food additives, specifications and residue limits (positive list)",
+      "authority": "MHLW",
+      "requirement_summary": "Only additives permitted in Japan may be used, and Japan sets its own maximum residue limits for agricultural chemicals under a positive-list system. A product that complies with EU rules can still fail Japanese limits; a recent certificate of analysis helps the importer.",
+      "applies_because": "Ingredients and any additives in Raw Carpathian Acacia Honey 250 g are checked against Japanese standards.",
+      "official_source_url": "https://www.mhlw.go.jp/english/",
+      "priority": "important",
+      "status": "needs_human_verification"
+     },
+     {
+      "topic": "Tariff classification and EU–Japan EPA preferential treatment",
+      "authority": "Japan Customs",
+      "requirement_summary": "The duty rate depends on the HS classification. EU-origin goods can qualify for preferential rates under the EU–Japan Economic Partnership Agreement when origin is documented (for example a statement on origin by the exporter); otherwise the general rate applies. Confirm the rate for the exact HS code before quoting prices.",
+      "applies_because": "Import duty on Raw Carpathian Acacia Honey 250 g depends on its HS code and EPA origin documentation.",
+      "official_source_url": "https://www.customs.go.jp/english/",
+      "priority": "important",
+      "status": "needs_human_verification"
+     },
+     {
+      "topic": "Veterinary-drug and agrochemical residues in honey",
+      "authority": "MHLW (quarantine stations)",
+      "requirement_summary": "Imported honey is subject to residue monitoring for veterinary drugs (such as antibiotics used in beekeeping) and agricultural chemicals under Japanese limits. Recent residue analyses from an accredited laboratory make the importer's checks easier.",
+      "applies_because": "Raw Carpathian Acacia Honey 250 g is a bee product; residue checks are common for imported honey.",
+      "official_source_url": "https://www.mhlw.go.jp/english/topics/importedfoods/",
+      "priority": "important",
+      "status": "needs_human_verification"
+     },
+     {
+      "topic": "Honey labelling rules (fair competition code)",
+      "authority": "Consumer Affairs Agency",
+      "requirement_summary": "An industry fair-competition code under Japan's misleading-representation rules governs how honey products are named and described (for example pure versus blended honey and origin statements). Claims such as 'raw' need wording the importer can support.",
+      "applies_because": "Raw Carpathian Acacia Honey 250 g would be labelled and sold as honey (はちみつ) in Japan.",
+      "official_source_url": "https://www.caa.go.jp/",
+      "priority": "important",
+      "status": "needs_human_verification"
+     },
+     {
+      "topic": "EU exporter guidance for Japan (Access2Markets)",
+      "authority": "European Commission (Access2Markets)",
+      "requirement_summary": "The EU's Access2Markets portal lists product-specific tariffs, rules of origin and procedures for exporting from the EU to Japan, including how to make the EPA statement on origin.",
+      "applies_because": "Raw Carpathian Acacia Honey 250 g would be exported from the EU (Romania) to Japan.",
+      "official_source_url": "https://trade.ec.europa.eu/access-to-markets/en/home",
+      "priority": "check",
+      "status": "needs_human_verification"
+     },
+     {
+      "topic": "Consumption tax — reduced rate for food",
+      "authority": "National Tax Agency",
+      "requirement_summary": "Food and non-alcoholic beverages are generally subject to the reduced 8% consumption-tax rate, while alcoholic beverages and restaurant service are at the standard 10% rate. Import consumption tax is collected at customs and is normally creditable for the importer.",
+      "applies_because": "Retail pricing of Raw Carpathian Acacia Honey 250 g must include Japanese consumption tax.",
+      "official_source_url": "https://www.nta.go.jp/english/",
+      "priority": "check",
+      "status": "needs_human_verification"
+     },
+     {
+      "topic": "Containers and Packaging Recycling Act",
+      "authority": "Ministry of the Environment / METI",
+      "requirement_summary": "Businesses that import and sell goods in containers or packaging (glass, PET, paper, plastic) in Japan may have recycling obligations. This is normally the importer's responsibility; share the packaging materials and weights.",
+      "applies_because": "Raw Carpathian Acacia Honey 250 g is sold in retail packaging.",
+      "official_source_url": "https://www.env.go.jp/en/",
+      "priority": "check",
+      "status": "needs_human_verification"
+     },
+     {
+      "topic": "Product-specific import guidance (JETRO)",
+      "authority": "JETRO",
+      "requirement_summary": "JETRO publishes overviews of Japanese import regulations and procedures by product group. Use them as a starting point, then confirm details with the importer or a customs broker.",
+      "applies_because": "General orientation for importing Honey & bee products into Japan.",
+      "official_source_url": "https://www.jetro.go.jp/en/",
+      "priority": "check",
+      "status": "needs_human_verification"
+     },
+     {
+      "topic": "Infant-botulism advisory on honey",
+      "authority": "MHLW",
+      "requirement_summary": "MHLW advises that honey should not be given to infants under one year old, and Japanese honey labels commonly carry this caution. Confirm the exact label wording with the importer.",
+      "applies_because": "Raw Carpathian Acacia Honey 250 g is honey.",
+      "official_source_url": "https://www.mhlw.go.jp/english/",
+      "priority": "check",
+      "status": "needs_human_verification"
+     }
+    ],
+    "disclaimer": "Orientation only — not legal advice. Confirm every item with the importer of record, a customs broker or the competent Japanese authority before shipping."
+   },
+   "market": {
+    "sector_summary": "[Illustrative] Japanese demand for imported premium honey is concentrated in specialty importers, department-store food halls and gift channels. Live mode replaces this paragraph with sourced findings.",
+    "channels": [
+     "Specialty importers / trading companies",
+     "Department-store food halls",
+     "Premium supermarkets",
+     "E-commerce and gift catalogues"
+    ],
+    "observations": [
+     {
+      "id": "ev_7587243ac9d6",
+      "claim": "Seasonal gift-giving (ochugen / oseibo) drives premium food purchases.",
+      "status": "inferred",
+      "source_url": null,
+      "source_title": null,
+      "excerpt": null,
+      "retrieved_at": null,
+      "produced_by": "market_researcher",
+      "note": "General market knowledge; confirm with a current source in live mode."
+     },
+     {
+      "id": "ev_e1d7a28d8ae3",
+      "claim": "Current import volume and price levels for honey from the EU.",
+      "status": "unknown",
+      "source_url": null,
+      "source_title": null,
+      "excerpt": null,
+      "retrieved_at": null,
+      "produced_by": "market_researcher",
+      "note": "Requires trade statistics (e.g. Japan Customs) — human to verify."
+     }
+    ],
+    "risks": [
+     "Long lead times and sea-freight shelf-life pressure",
+     "Labelling and import-notification costs borne by the importer",
+     "Competition from established Italian, French and Spanish specialties"
+    ]
+   },
+   "pricing": {
+    "product_name": "Raw Carpathian Acacia Honey 250 g",
+    "input": {
+     "exw_price_eur": 7.0,
+     "units": 1200,
+     "freight_eur_total": 1800.0,
+     "insurance_pct": 0.5,
+     "tariff_pct": 0.0,
+     "consumption_tax_pct": 8.0,
+     "import_costs_jpy_total": 150000.0,
+     "importer_margin_pct": 25.0,
+     "wholesale_margin_pct": 10.0,
+     "retail_margin_pct": 35.0,
+     "fx_eur_jpy": 160.0
+    },
+    "lines": [
+     {
+      "label": "EXW price",
+      "jpy_per_unit": 1120.0,
+      "note": "7.00 € × 160 JPY/€"
+     },
+     {
+      "label": "Freight & export handling",
+      "jpy_per_unit": 240.0,
+      "note": "1,800 € ÷ 1,200 units"
+     },
+     {
+      "label": "Insurance",
+      "jpy_per_unit": 6.8,
+      "note": "0.5% of EXW + freight"
+     },
+     {
+      "label": "CIF value (subtotal)",
+      "jpy_per_unit": 1366.8,
+      "note": "Customs value basis"
+     },
+     {
+      "label": "Import duty",
+      "jpy_per_unit": 0.0,
+      "note": "0% of CIF — confirm MFN vs EU–Japan EPA rate for the HS code"
+     },
+     {
+      "label": "Import costs",
+      "jpy_per_unit": 125.0,
+      "note": "¥150,000 ÷ 1,200 units (clearance, inspection, labels, inland)"
+     },
+     {
+      "label": "Landed cost (subtotal)",
+      "jpy_per_unit": 1491.8,
+      "note": "Importer's duty-paid cost"
+     },
+     {
+      "label": "Importer margin",
+      "jpy_per_unit": 497.27,
+      "note": "25% of importer selling price"
+     },
+     {
+      "label": "Importer selling price",
+      "jpy_per_unit": 1989.07,
+      "note": ""
+     },
+     {
+      "label": "Wholesale margin",
+      "jpy_per_unit": 221.01,
+      "note": "10% of wholesale selling price"
+     },
+     {
+      "label": "Wholesale price",
+      "jpy_per_unit": 2210.07,
+      "note": ""
+     },
+     {
+      "label": "Retail margin",
+      "jpy_per_unit": 1190.04,
+      "note": "35% of retail price before tax"
+     },
+     {
+      "label": "Retail price before tax",
+      "jpy_per_unit": 3400.11,
+      "note": ""
+     },
+     {
+      "label": "Consumption tax",
+      "jpy_per_unit": 272.01,
+      "note": "8% (food is usually at the reduced rate; alcohol at the standard rate)"
+     },
+     {
+      "label": "Estimated shelf price",
+      "jpy_per_unit": 3672.12,
+      "note": "Consumer price incl. consumption tax"
+     }
+    ],
+    "landed_cost_jpy": 1491.8,
+    "importer_price_jpy": 1989.07,
+    "wholesale_price_jpy": 2210.07,
+    "shelf_price_jpy": 3672.12,
+    "shelf_price_multiple": 3.28,
+    "assumptions": [
+     "EXW 7.00 € = midpoint of the stated price range 'EXW 6–8 € per jar (to confirm)'.",
+     "Duty set to 0% as a placeholder — look up the applied rate (MFN vs EU–Japan EPA) for the HS code.",
+     "Exchange rate 160 JPY per EUR (user-editable).",
+     "Shipment of 1,200 retail units sharing 1,800 € freight and ¥150,000 import costs.",
+     "Margins are expressed on the selling price at each level (price = cost ÷ (1 − margin)).",
+     "Duty 0% applied to the CIF value; the real rate depends on the HS code and EPA origin proof.",
+     "Import consumption tax paid at customs is assumed creditable for the importer and is excluded from cost.",
+     "Excludes liquor tax, sample costs, promotion and listing fees, and currency hedging.",
+     "Estimate for a first price conversation — confirm every input with the importer."
+    ],
+    "is_estimate": true
+   },
+   "specsheet": {
+    "product_name_ja": "ルーマニア産 Raw Carpathian Acacia Honey 250 g",
+    "product_name_en": "Raw Carpathian Acacia Honey 250 g",
+    "fields": [
+     {
+      "label_ja": "商品名",
+      "label_en": "Product name",
+      "value": "ルーマニア産 Raw Carpathian Acacia Honey 250 g / Raw Carpathian Acacia Honey 250 g",
+      "status": "provided"
+     },
+     {
+      "label_ja": "原材料名",
+      "label_en": "Ingredients",
+      "value": "要確認",
+      "status": "to_confirm"
+     },
+     {
+      "label_ja": "内容量",
+      "label_en": "Net quantity",
+      "value": "250 g",
+      "status": "provided"
+     },
+     {
+      "label_ja": "賞味期限",
+      "label_en": "Shelf life (best before)",
+      "value": "24 months",
+      "status": "provided"
+     },
+     {
+      "label_ja": "保存方法",
+      "label_en": "Storage method",
+      "value": "要確認",
+      "status": "to_confirm"
+     },
+     {
+      "label_ja": "原産国名",
+      "label_en": "Country of origin",
+      "value": "ルーマニア（Romania）",
+      "status": "provided"
+     },
+     {
+      "label_ja": "製造者",
+      "label_en": "Manufacturer",
+      "value": "Carpathia Craft Foods (illustrative)（Romania）",
+      "status": "provided"
+     },
+     {
+      "label_ja": "輸入者",
+      "label_en": "Importer (name and address in Japan)",
+      "value": "要確認",
+      "status": "to_confirm"
+     },
+     {
+      "label_ja": "アレルゲン（特定原材料等）",
+      "label_en": "Allergens",
+      "value": "要確認",
+      "status": "to_confirm"
+     },
+     {
+      "label_ja": "栄養成分表示",
+      "label_en": "Nutrition facts (per 100 g)",
+      "value": "要確認",
+      "status": "to_confirm"
+     },
+     {
+      "label_ja": "荷姿",
+      "label_en": "Packaging",
+      "value": "250 g glass jar, gift box option",
+      "status": "provided"
+     },
+     {
+      "label_ja": "ケース入数",
+      "label_en": "Units per case",
+      "value": "要確認",
+      "status": "to_confirm"
+     },
+     {
+      "label_ja": "JANコード",
+      "label_en": "JAN / EAN barcode",
+      "value": "要確認",
+      "status": "to_confirm"
+     },
+     {
+      "label_ja": "HSコード",
+      "label_en": "HS code",
+      "value": "要確認",
+      "status": "to_confirm"
+     },
+     {
+      "label_ja": "認証",
+      "label_en": "Certifications",
+      "value": "HACCP (to confirm)",
+      "status": "provided"
+     },
+     {
+      "label_ja": "最低発注数量",
+      "label_en": "Minimum order quantity",
+      "value": "1 pallet (to confirm)",
+      "status": "provided"
+     },
+     {
+      "label_ja": "価格条件",
+      "label_en": "Price terms",
+      "value": "EXW 6–8 € per jar (to confirm)",
+      "status": "provided"
+     }
+    ],
+    "notes": [
+     "「要確認」 fields must be completed from the producer's own documentation before sharing.",
+     "Values marked provided come from the producer's profile, not from verification; check them too.",
+     "Japanese product name is a placeholder — ask the importer for the trade name.",
+     "Importers will ask for documents covering: Food Sanitation Act — import notification; Japanese labelling — Food Labeling Act / Food Labeling Standards."
+    ]
+   }
+  },
+  {
+   "key": "p2",
+   "input": {
+    "name": "Carpathian Linden Honey 400 g",
+    "description": "Raw linden (tei) honey with a minty, floral finish; glass jar; batch-traceable.",
+    "category": "honey",
+    "certifications": [
+     "HACCP (to confirm)"
+    ],
+    "price_range_eur": "EXW 7–9 € per jar (to confirm)",
+    "shelf_life": "24 months",
+    "min_order_quantity": null,
+    "packaging": "400 g glass jar"
+   },
+   "intel": {
+    "product_name": "Carpathian Linden Honey 400 g",
+    "key_attributes": [
+     "honey",
+     "HACCP (to confirm)",
+     "400 g glass jar"
+    ],
+    "differentiators": [
+     "Origin story: Romania — rare in Japanese retail, a talking point for buyers",
+     "Small-batch, traceable production",
+     "Fits the Japanese premium-gift (ギフト) and specialty-food segments"
+    ],
+    "japan_positioning": "Position Carpathian Linden Honey 400 g as a traceable, small-batch European specialty from Romania, aimed at specialty importers, department-store food halls and premium e-commerce, emphasising origin, craftsmanship and quality control rather than price.",
+    "target_channels": [
+     "specialty food importer",
+     "department-store food hall",
+     "premium e-commerce"
+    ],
+    "readiness_score": 85,
+    "readiness_gaps": [
+     "No Japanese-language product sheet yet."
+    ],
+    "regulatory_flags": [
+     {
+      "topic": "Import notification under Japan's Food Sanitation Act",
+      "why_it_matters": "Food imports are notified to quarantine stations and may be inspected.",
+      "status": "needs_human_verification"
+     },
+     {
+      "topic": "Japanese-language labelling (Food Labeling Standards)",
+      "why_it_matters": "Ingredients, allergens, importer details and dates must appear in Japanese.",
+      "status": "needs_human_verification"
+     },
+     {
+      "topic": "Tariff treatment and EU-Japan EPA rules of origin",
+      "why_it_matters": "Preferential duty depends on origin documentation.",
+      "status": "needs_human_verification"
+     },
+     {
+      "topic": "Residue limits and permitted additives",
+      "why_it_matters": "Japanese maximum residue limits and additive lists can differ from EU rules.",
+      "status": "needs_human_verification"
+     }
+    ],
+    "assumptions": [
+     "Mock mode: assessment generated from the submitted profile only, without research."
+    ]
+   },
+   "regulatory": {
+    "product_name": "Carpathian Linden Honey 400 g",
+    "category": "Honey & bee products",
+    "items": [
+     {
+      "topic": "Food Sanitation Act — import notification",
+      "authority": "MHLW (quarantine stations)",
+      "requirement_summary": "Food imported for sale must be notified to an MHLW quarantine station for each consignment; the station can order inspection before the goods are released. The importer files the notification and usually asks the producer for an ingredient and manufacturing-process sheet.",
+      "applies_because": "Carpathian Linden Honey 400 g would be imported into Japan for sale as food.",
+      "official_source_url": "https://www.mhlw.go.jp/english/topics/importedfoods/",
+      "priority": "blocker",
+      "status": "needs_human_verification"
+     },
+     {
+      "topic": "Japanese labelling — Food Labeling Act / Food Labeling Standards",
+      "authority": "Consumer Affairs Agency",
+      "requirement_summary": "Prepackaged food sold in Japan needs a Japanese label: product name, ingredients and additives, net quantity, best-before or use-by date, storage method, country of origin and the name and address of the importer in Japan; most processed foods also need nutrition facts. The importer normally applies the label, using data supplied by the producer.",
+      "applies_because": "Carpathian Linden Honey 400 g would be sold to consumers in Japan as prepackaged food.",
+      "official_source_url": "https://www.caa.go.jp/",
+      "priority": "blocker",
+      "status": "needs_human_verification"
+     },
+     {
+      "topic": "Allergen labelling (specified raw materials)",
+      "authority": "Consumer Affairs Agency",
+      "requirement_summary": "Specified allergenic raw materials (for example wheat, buckwheat, egg, milk, peanut, shrimp, crab and walnut) must be declared, and further items are recommended. Japanese conventions for declaring allergens differ from EU rules; provide a full allergen and cross-contact statement.",
+      "applies_because": "Japanese allergen rules apply to all prepackaged food, including Carpathian Linden Honey 400 g.",
+      "official_source_url": "https://www.caa.go.jp/",
+      "priority": "important",
+      "status": "needs_human_verification"
+     },
+     {
+      "topic": "Food additives, specifications and residue limits (positive list)",
+      "authority": "MHLW",
+      "requirement_summary": "Only additives permitted in Japan may be used, and Japan sets its own maximum residue limits for agricultural chemicals under a positive-list system. A product that complies with EU rules can still fail Japanese limits; a recent certificate of analysis helps the importer.",
+      "applies_because": "Ingredients and any additives in Carpathian Linden Honey 400 g are checked against Japanese standards.",
+      "official_source_url": "https://www.mhlw.go.jp/english/",
+      "priority": "important",
+      "status": "needs_human_verification"
+     },
+     {
+      "topic": "Tariff classification and EU–Japan EPA preferential treatment",
+      "authority": "Japan Customs",
+      "requirement_summary": "The duty rate depends on the HS classification. EU-origin goods can qualify for preferential rates under the EU–Japan Economic Partnership Agreement when origin is documented (for example a statement on origin by the exporter); otherwise the general rate applies. Confirm the rate for the exact HS code before quoting prices.",
+      "applies_because": "Import duty on Carpathian Linden Honey 400 g depends on its HS code and EPA origin documentation.",
+      "official_source_url": "https://www.customs.go.jp/english/",
+      "priority": "important",
+      "status": "needs_human_verification"
+     },
+     {
+      "topic": "Veterinary-drug and agrochemical residues in honey",
+      "authority": "MHLW (quarantine stations)",
+      "requirement_summary": "Imported honey is subject to residue monitoring for veterinary drugs (such as antibiotics used in beekeeping) and agricultural chemicals under Japanese limits. Recent residue analyses from an accredited laboratory make the importer's checks easier.",
+      "applies_because": "Carpathian Linden Honey 400 g is a bee product; residue checks are common for imported honey.",
+      "official_source_url": "https://www.mhlw.go.jp/english/topics/importedfoods/",
+      "priority": "important",
+      "status": "needs_human_verification"
+     },
+     {
+      "topic": "Honey labelling rules (fair competition code)",
+      "authority": "Consumer Affairs Agency",
+      "requirement_summary": "An industry fair-competition code under Japan's misleading-representation rules governs how honey products are named and described (for example pure versus blended honey and origin statements). Claims such as 'raw' need wording the importer can support.",
+      "applies_because": "Carpathian Linden Honey 400 g would be labelled and sold as honey (はちみつ) in Japan.",
+      "official_source_url": "https://www.caa.go.jp/",
+      "priority": "important",
+      "status": "needs_human_verification"
+     },
+     {
+      "topic": "EU exporter guidance for Japan (Access2Markets)",
+      "authority": "European Commission (Access2Markets)",
+      "requirement_summary": "The EU's Access2Markets portal lists product-specific tariffs, rules of origin and procedures for exporting from the EU to Japan, including how to make the EPA statement on origin.",
+      "applies_because": "Carpathian Linden Honey 400 g would be exported from the EU (Romania) to Japan.",
+      "official_source_url": "https://trade.ec.europa.eu/access-to-markets/en/home",
+      "priority": "check",
+      "status": "needs_human_verification"
+     },
+     {
+      "topic": "Consumption tax — reduced rate for food",
+      "authority": "National Tax Agency",
+      "requirement_summary": "Food and non-alcoholic beverages are generally subject to the reduced 8% consumption-tax rate, while alcoholic beverages and restaurant service are at the standard 10% rate. Import consumption tax is collected at customs and is normally creditable for the importer.",
+      "applies_because": "Retail pricing of Carpathian Linden Honey 400 g must include Japanese consumption tax.",
+      "official_source_url": "https://www.nta.go.jp/english/",
+      "priority": "check",
+      "status": "needs_human_verification"
+     },
+     {
+      "topic": "Containers and Packaging Recycling Act",
+      "authority": "Ministry of the Environment / METI",
+      "requirement_summary": "Businesses that import and sell goods in containers or packaging (glass, PET, paper, plastic) in Japan may have recycling obligations. This is normally the importer's responsibility; share the packaging materials and weights.",
+      "applies_because": "Carpathian Linden Honey 400 g is sold in retail packaging.",
+      "official_source_url": "https://www.env.go.jp/en/",
+      "priority": "check",
+      "status": "needs_human_verification"
+     },
+     {
+      "topic": "Product-specific import guidance (JETRO)",
+      "authority": "JETRO",
+      "requirement_summary": "JETRO publishes overviews of Japanese import regulations and procedures by product group. Use them as a starting point, then confirm details with the importer or a customs broker.",
+      "applies_because": "General orientation for importing Honey & bee products into Japan.",
+      "official_source_url": "https://www.jetro.go.jp/en/",
+      "priority": "check",
+      "status": "needs_human_verification"
+     },
+     {
+      "topic": "Infant-botulism advisory on honey",
+      "authority": "MHLW",
+      "requirement_summary": "MHLW advises that honey should not be given to infants under one year old, and Japanese honey labels commonly carry this caution. Confirm the exact label wording with the importer.",
+      "applies_because": "Carpathian Linden Honey 400 g is honey.",
+      "official_source_url": "https://www.mhlw.go.jp/english/",
+      "priority": "check",
+      "status": "needs_human_verification"
+     }
+    ],
+    "disclaimer": "Orientation only — not legal advice. Confirm every item with the importer of record, a customs broker or the competent Japanese authority before shipping."
+   },
+   "market": {
+    "sector_summary": "[Illustrative] Japanese demand for imported premium honey is concentrated in specialty importers, department-store food halls and gift channels. Live mode replaces this paragraph with sourced findings.",
+    "channels": [
+     "Specialty importers / trading companies",
+     "Department-store food halls",
+     "Premium supermarkets",
+     "E-commerce and gift catalogues"
+    ],
+    "observations": [
+     {
+      "id": "ev_4ac5785d44a5",
+      "claim": "Seasonal gift-giving (ochugen / oseibo) drives premium food purchases.",
+      "status": "inferred",
+      "source_url": null,
+      "source_title": null,
+      "excerpt": null,
+      "retrieved_at": null,
+      "produced_by": "market_researcher",
+      "note": "General market knowledge; confirm with a current source in live mode."
+     },
+     {
+      "id": "ev_cf8b1cd3658b",
+      "claim": "Current import volume and price levels for honey from the EU.",
+      "status": "unknown",
+      "source_url": null,
+      "source_title": null,
+      "excerpt": null,
+      "retrieved_at": null,
+      "produced_by": "market_researcher",
+      "note": "Requires trade statistics (e.g. Japan Customs) — human to verify."
+     }
+    ],
+    "risks": [
+     "Long lead times and sea-freight shelf-life pressure",
+     "Labelling and import-notification costs borne by the importer",
+     "Competition from established Italian, French and Spanish specialties"
+    ]
+   },
+   "pricing": {
+    "product_name": "Carpathian Linden Honey 400 g",
+    "input": {
+     "exw_price_eur": 8.0,
+     "units": 1200,
+     "freight_eur_total": 1800.0,
+     "insurance_pct": 0.5,
+     "tariff_pct": 0.0,
+     "consumption_tax_pct": 8.0,
+     "import_costs_jpy_total": 150000.0,
+     "importer_margin_pct": 25.0,
+     "wholesale_margin_pct": 10.0,
+     "retail_margin_pct": 35.0,
+     "fx_eur_jpy": 160.0
+    },
+    "lines": [
+     {
+      "label": "EXW price",
+      "jpy_per_unit": 1280.0,
+      "note": "8.00 € × 160 JPY/€"
+     },
+     {
+      "label": "Freight & export handling",
+      "jpy_per_unit": 240.0,
+      "note": "1,800 € ÷ 1,200 units"
+     },
+     {
+      "label": "Insurance",
+      "jpy_per_unit": 7.6,
+      "note": "0.5% of EXW + freight"
+     },
+     {
+      "label": "CIF value (subtotal)",
+      "jpy_per_unit": 1527.6,
+      "note": "Customs value basis"
+     },
+     {
+      "label": "Import duty",
+      "jpy_per_unit": 0.0,
+      "note": "0% of CIF — confirm MFN vs EU–Japan EPA rate for the HS code"
+     },
+     {
+      "label": "Import costs",
+      "jpy_per_unit": 125.0,
+      "note": "¥150,000 ÷ 1,200 units (clearance, inspection, labels, inland)"
+     },
+     {
+      "label": "Landed cost (subtotal)",
+      "jpy_per_unit": 1652.6,
+      "note": "Importer's duty-paid cost"
+     },
+     {
+      "label": "Importer margin",
+      "jpy_per_unit": 550.87,
+      "note": "25% of importer selling price"
+     },
+     {
+      "label": "Importer selling price",
+      "jpy_per_unit": 2203.47,
+      "note": ""
+     },
+     {
+      "label": "Wholesale margin",
+      "jpy_per_unit": 244.83,
+      "note": "10% of wholesale selling price"
+     },
+     {
+      "label": "Wholesale price",
+      "jpy_per_unit": 2448.3,
+      "note": ""
+     },
+     {
+      "label": "Retail margin",
+      "jpy_per_unit": 1318.31,
+      "note": "35% of retail price before tax"
+     },
+     {
+      "label": "Retail price before tax",
+      "jpy_per_unit": 3766.61,
+      "note": ""
+     },
+     {
+      "label": "Consumption tax",
+      "jpy_per_unit": 301.33,
+      "note": "8% (food is usually at the reduced rate; alcohol at the standard rate)"
+     },
+     {
+      "label": "Estimated shelf price",
+      "jpy_per_unit": 4067.94,
+      "note": "Consumer price incl. consumption tax"
+     }
+    ],
+    "landed_cost_jpy": 1652.6,
+    "importer_price_jpy": 2203.47,
+    "wholesale_price_jpy": 2448.3,
+    "shelf_price_jpy": 4067.94,
+    "shelf_price_multiple": 3.18,
+    "assumptions": [
+     "EXW 8.00 € = midpoint of the stated price range 'EXW 7–9 € per jar (to confirm)'.",
+     "Duty set to 0% as a placeholder — look up the applied rate (MFN vs EU–Japan EPA) for the HS code.",
+     "Exchange rate 160 JPY per EUR (user-editable).",
+     "Shipment of 1,200 retail units sharing 1,800 € freight and ¥150,000 import costs.",
+     "Margins are expressed on the selling price at each level (price = cost ÷ (1 − margin)).",
+     "Duty 0% applied to the CIF value; the real rate depends on the HS code and EPA origin proof.",
+     "Import consumption tax paid at customs is assumed creditable for the importer and is excluded from cost.",
+     "Excludes liquor tax, sample costs, promotion and listing fees, and currency hedging.",
+     "Estimate for a first price conversation — confirm every input with the importer."
+    ],
+    "is_estimate": true
+   },
+   "specsheet": {
+    "product_name_ja": "ルーマニア産 Carpathian Linden Honey 400 g",
+    "product_name_en": "Carpathian Linden Honey 400 g",
+    "fields": [
+     {
+      "label_ja": "商品名",
+      "label_en": "Product name",
+      "value": "ルーマニア産 Carpathian Linden Honey 400 g / Carpathian Linden Honey 400 g",
+      "status": "provided"
+     },
+     {
+      "label_ja": "原材料名",
+      "label_en": "Ingredients",
+      "value": "要確認",
+      "status": "to_confirm"
+     },
+     {
+      "label_ja": "内容量",
+      "label_en": "Net quantity",
+      "value": "400 g",
+      "status": "provided"
+     },
+     {
+      "label_ja": "賞味期限",
+      "label_en": "Shelf life (best before)",
+      "value": "24 months",
+      "status": "provided"
+     },
+     {
+      "label_ja": "保存方法",
+      "label_en": "Storage method",
+      "value": "要確認",
+      "status": "to_confirm"
+     },
+     {
+      "label_ja": "原産国名",
+      "label_en": "Country of origin",
+      "value": "ルーマニア（Romania）",
+      "status": "provided"
+     },
+     {
+      "label_ja": "製造者",
+      "label_en": "Manufacturer",
+      "value": "Carpathia Craft Foods (illustrative)（Romania）",
+      "status": "provided"
+     },
+     {
+      "label_ja": "輸入者",
+      "label_en": "Importer (name and address in Japan)",
+      "value": "要確認",
+      "status": "to_confirm"
+     },
+     {
+      "label_ja": "アレルゲン（特定原材料等）",
+      "label_en": "Allergens",
+      "value": "要確認",
+      "status": "to_confirm"
+     },
+     {
+      "label_ja": "栄養成分表示",
+      "label_en": "Nutrition facts (per 100 g)",
+      "value": "要確認",
+      "status": "to_confirm"
+     },
+     {
+      "label_ja": "荷姿",
+      "label_en": "Packaging",
+      "value": "400 g glass jar",
+      "status": "provided"
+     },
+     {
+      "label_ja": "ケース入数",
+      "label_en": "Units per case",
+      "value": "要確認",
+      "status": "to_confirm"
+     },
+     {
+      "label_ja": "JANコード",
+      "label_en": "JAN / EAN barcode",
+      "value": "要確認",
+      "status": "to_confirm"
+     },
+     {
+      "label_ja": "HSコード",
+      "label_en": "HS code",
+      "value": "要確認",
+      "status": "to_confirm"
+     },
+     {
+      "label_ja": "認証",
+      "label_en": "Certifications",
+      "value": "HACCP (to confirm)",
+      "status": "provided"
+     },
+     {
+      "label_ja": "最低発注数量",
+      "label_en": "Minimum order quantity",
+      "value": "要確認",
+      "status": "to_confirm"
+     },
+     {
+      "label_ja": "価格条件",
+      "label_en": "Price terms",
+      "value": "EXW 7–9 € per jar (to confirm)",
+      "status": "provided"
+     }
+    ],
+    "notes": [
+     "「要確認」 fields must be completed from the producer's own documentation before sharing.",
+     "Values marked provided come from the producer's profile, not from verification; check them too.",
+     "Japanese product name is a placeholder — ask the importer for the trade name.",
+     "Importers will ask for documents covering: Food Sanitation Act — import notification; Japanese labelling — Food Labeling Act / Food Labeling Standards."
+    ]
+   }
+  }
+ ],
+ "prospects": [
+  {
+   "candidate": {
+    "id": "pr_demo_a",
+    "name": "Illustrative Prospect A",
+    "website": null,
+    "channel_type": "importer",
+    "location": "Tokyo",
+    "discovery_source_url": null,
+    "discovery_reason": "Premium European food importer (illustrative). Mock mode — not a real company.",
+    "is_illustrative": true
+   },
+   "dossier": {
+    "prospect": {
+     "id": "pr_demo_a",
+     "name": "Illustrative Prospect A",
+     "website": null,
+     "channel_type": "importer",
+     "location": "Tokyo",
+     "discovery_source_url": null,
+     "discovery_reason": "Premium European food importer (illustrative). Mock mode — not a real company.",
+     "is_illustrative": true
+    },
+    "summary": "Illustrative Prospect A: Premium European food importer (illustrative). Mock mode — not a real company.",
+    "business_activities": [
+     "Operates in the importer channel, based in Tokyo.",
+     "Imports food products from European suppliers.",
+     "Lists speciality and gift-oriented products in its catalogue.",
+     "Supplies department stores and specialty retailers."
+    ],
+    "portfolio_signals": [
+     "European specialty foods",
+     "Gift-season assortments"
+    ],
+    "evidence": [
+     {
+      "id": "ev_0eae5f6a6d09",
+      "claim": "Operates in the importer channel, based in Tokyo.",
+      "status": "verified",
+      "source_url": "https://example.org/illustrative/pr_demo_a",
+      "source_title": "Illustrative Prospect A — company page",
+      "excerpt": "[illustrative excerpt for: Operates in the importer channel, based in Tokyo.]",
+      "retrieved_at": null,
+      "produced_by": "buyer_intelligence",
+      "note": "ILLUSTRATIVE DEMO DATA — not a real company or source."
+     },
+     {
+      "id": "ev_f5317a2ec34c",
+      "claim": "Imports food products from European suppliers.",
+      "status": "verified",
+      "source_url": "https://example.org/illustrative/pr_demo_a",
+      "source_title": "Illustrative Prospect A — company page",
+      "excerpt": "[illustrative excerpt for: Imports food products from European suppliers.]",
+      "retrieved_at": null,
+      "produced_by": "buyer_intelligence",
+      "note": "ILLUSTRATIVE DEMO DATA — not a real company or source."
+     },
+     {
+      "id": "ev_c6f69b7f9ce0",
+      "claim": "Lists speciality and gift-oriented products in its catalogue.",
+      "status": "verified",
+      "source_url": "https://example.org/illustrative/pr_demo_a",
+      "source_title": "Illustrative Prospect A — company page",
+      "excerpt": "[illustrative excerpt for: Lists speciality and gift-oriented products in its catalogue]",
+      "retrieved_at": null,
+      "produced_by": "buyer_intelligence",
+      "note": "ILLUSTRATIVE DEMO DATA — not a real company or source."
+     },
+     {
+      "id": "ev_56789a340048",
+      "claim": "Supplies department stores and specialty retailers.",
+      "status": "verified",
+      "source_url": "https://example.org/illustrative/pr_demo_a",
+      "source_title": "Illustrative Prospect A — company page",
+      "excerpt": "[illustrative excerpt for: Supplies department stores and specialty retailers.]",
+      "retrieved_at": null,
+      "produced_by": "buyer_intelligence",
+      "note": "ILLUSTRATIVE DEMO DATA — not a real company or source."
+     },
+     {
+      "id": "ev_bbc304886d88",
+      "claim": "May be interested in premium Romanian products.",
+      "status": "inferred",
+      "source_url": null,
+      "source_title": null,
+      "excerpt": null,
+      "retrieved_at": null,
+      "produced_by": "buyer_intelligence",
+      "note": "ILLUSTRATIVE DEMO DATA — not a real company or source."
+     },
+     {
+      "id": "ev_47a98a33ea9d",
+      "claim": "Whether the company is currently accepting new suppliers.",
+      "status": "unknown",
+      "source_url": null,
+      "source_title": null,
+      "excerpt": null,
+      "retrieved_at": null,
+      "produced_by": "buyer_intelligence",
+      "note": "ILLUSTRATIVE DEMO DATA — not a real company or source."
+     }
+    ],
+    "unknowns": [
+     "Currently accepting new suppliers?",
+     "Right buyer/contact person",
+     "Minimum order volumes and price expectations"
+    ]
+   },
+   "match": {
+    "prospect_id": "pr_demo_a",
+    "prospect_name": "Illustrative Prospect A",
+    "factors": {
+     "product_category_fit": {
+      "score": 92,
+      "rationale": "Based on 4 verified fact(s): Operates in the importer channel, based in Tokyo.; Imports food products from European suppliers."
+     },
+     "channel_compatibility": {
+      "score": 90,
+      "rationale": "Channel: importer."
+     },
+     "market_positioning": {
+      "score": 88,
+      "rationale": "Premium/gift positioning signals in the dossier."
+     },
+     "distribution_capability": {
+      "score": 90,
+      "rationale": "Import and distribution role as stated."
+     },
+     "regional_relevance": {
+      "score": 75,
+      "rationale": "No direct Romanian link found; EU sourcing signals."
+     },
+     "evidence_quality": {
+      "score": 75,
+      "rationale": "4 of 6 claims verified against public sources."
+     }
+    },
+    "score": 87.1,
+    "tier": "high",
+    "rationale": "Channel: importer in Tokyo — illustrative scoring.",
+    "missing_information": [
+     "Currently accepting new suppliers?",
+     "Right buyer/contact person",
+     "Minimum order volumes and price expectations"
+    ],
+    "disclaimer": "Internal prioritisation score — not a probability that this company will buy."
+   },
+   "proposal": {
+    "id": "op_1a558c706bff",
+    "prospect_id": "pr_demo_a",
+    "prospect_name": "Illustrative Prospect A",
+    "subject_ja": "ルーマニア産スペシャルティ食品のご紹介（Carpathia Craft Foods (illustrative)）",
+    "body_ja": "Illustrative Prospect A\n【要確認：ご担当部署・ご担当者名】様\n\n拝啓　時下ますますご清栄のこととお慶び申し上げます。\n突然のご連絡にて失礼いたします。ルーマニアのCarpathia Craft Foods (illustrative)にて海外事業を担当しております【要確認：差出人氏名】と申します。\n\n貴社が【要確認：検証済みの貴社事業に関する事実】に取り組まれていることを拝見し、弊社の「Raw Carpathian Acacia Honey 250 g」が貴社の取扱商品としてお役に立てるのではないかと考え、ご連絡いたしました。\n\n「Raw Carpathian Acacia Honey 250 g」は、小規模生産による品質管理とトレーサビリティを特長とする、ルーマニア産のスペシャルティ食品です。日本市場ではまだ珍しい産地であることも、お客様への新しいご提案につながるものと存じます。\n\nつきましては、商品資料およびサンプルをお送りさせていただけますと幸いです。ご関心をお持ちいただけましたら、15分ほどオンラインにてご説明の機会を頂戴できますでしょうか。\n\nご多忙のところ誠に恐縮ではございますが、ご検討のほど何卒よろしくお願い申し上げます。\n\n敬具\n\nCarpathia Craft Foods (illustrative)\n【要確認：署名（氏名・役職・連絡先）】",
+    "back_translation_en": "To Illustrative Prospect A, [person in charge]. Dear Sir/Madam — I hope this finds your company prospering. Please forgive this sudden message. My name is [sender], responsible for international business at Carpathia Craft Foods (illustrative) in Romania. Having seen that your company is engaged in [verified fact], I am writing because I believe our 'Raw Carpathian Acacia Honey 250 g' could be useful as one of your products. It is a Romanian specialty food distinguished by small-batch quality control and traceability; Romania is still a rare origin in Japan, which may help you offer something new to your customers. May I send product materials and samples? If you are interested, could I have about 15 minutes online to explain? Thank you for considering this despite your busy schedule. Sincerely, [signature]",
+    "cultural_notes": [
+     "Illustrative prospect — practice draft only; do not send.",
+     "A modest first ask (samples, 15-minute call) suits Japanese B2B norms better than a hard sales pitch.",
+     "Attach a one-page Japanese product sheet (spec, shelf life, certifications) — buyers expect it.",
+     "Fill every 【要確認】 placeholder with a verified fact or delete the sentence before sending.",
+     "Follow up politely after 7–10 business days; silence is common and not a final 'no'.",
+     "Attach the 商品規格書 for 「ルーマニア産 Raw Carpathian Acacia Honey 250 g」 once its 8 要確認 field(s) are completed."
+    ],
+    "placeholders_to_fill": [
+     "ご担当部署・ご担当者名",
+     "差出人氏名",
+     "検証済みの貴社事業に関する事実",
+     "署名（氏名・役職・連絡先）"
+    ],
+    "simulated_objections": [
+     {
+      "objection_en": "Romanian food is unknown to our customers. How would we sell it?",
+      "objection_ja": "ルーマニアの食品はお客様にまだ馴染みがありません。どのように販売すればよいでしょうか。",
+      "suggested_response_en": "Offer storytelling material in Japanese and a small test order for a gift season.",
+      "label": "AI-simulated — not real buyer feedback"
+     },
+     {
+      "objection_en": "What is the shelf life after arrival, and can you meet Japanese labelling?",
+      "objection_ja": "到着後の賞味期限はどのくらいですか。日本の表示基準に対応できますか。",
+      "suggested_response_en": "Give exact shelf life and offer to supply data for the importer's Japanese label.",
+      "label": "AI-simulated — not real buyer feedback"
+     },
+     {
+      "objection_en": "Can you guarantee consistent quality and supply volume?",
+      "objection_ja": "品質と供給量を安定して確保できますか。",
+      "suggested_response_en": "Share certifications, batch-testing practice and realistic annual capacity.",
+      "label": "AI-simulated — not real buyer feedback"
+     }
+    ],
+    "language_issues": [],
+    "status": "draft",
+    "requires_human_review": true
+   },
+   "stage": "proposal_drafted",
+   "adjusted_score": 87.1,
+   "responses": []
+  },
+  {
+   "candidate": {
+    "id": "pr_demo_b",
+    "name": "Illustrative Prospect B",
+    "website": null,
+    "channel_type": "distributor",
+    "location": "Osaka",
+    "discovery_source_url": null,
+    "discovery_reason": "Specialty food distributor to retailers (illustrative). Mock mode — not a real company.",
+    "is_illustrative": true
+   },
+   "dossier": {
+    "prospect": {
+     "id": "pr_demo_b",
+     "name": "Illustrative Prospect B",
+     "website": null,
+     "channel_type": "distributor",
+     "location": "Osaka",
+     "discovery_source_url": null,
+     "discovery_reason": "Specialty food distributor to retailers (illustrative). Mock mode — not a real company.",
+     "is_illustrative": true
+    },
+    "summary": "Illustrative Prospect B: Specialty food distributor to retailers (illustrative). Mock mode — not a real company.",
+    "business_activities": [
+     "Operates in the distributor channel, based in Osaka.",
+     "Imports food products from European suppliers.",
+     "Lists speciality and gift-oriented products in its catalogue."
+    ],
+    "portfolio_signals": [
+     "European specialty foods",
+     "Gift-season assortments"
+    ],
+    "evidence": [
+     {
+      "id": "ev_f1f00108aa74",
+      "claim": "Operates in the distributor channel, based in Osaka.",
+      "status": "verified",
+      "source_url": "https://example.org/illustrative/pr_demo_b",
+      "source_title": "Illustrative Prospect B — company page",
+      "excerpt": "[illustrative excerpt for: Operates in the distributor channel, based in Osaka.]",
+      "retrieved_at": null,
+      "produced_by": "buyer_intelligence",
+      "note": "ILLUSTRATIVE DEMO DATA — not a real company or source."
+     },
+     {
+      "id": "ev_0113c93b0b72",
+      "claim": "Imports food products from European suppliers.",
+      "status": "verified",
+      "source_url": "https://example.org/illustrative/pr_demo_b",
+      "source_title": "Illustrative Prospect B — company page",
+      "excerpt": "[illustrative excerpt for: Imports food products from European suppliers.]",
+      "retrieved_at": null,
+      "produced_by": "buyer_intelligence",
+      "note": "ILLUSTRATIVE DEMO DATA — not a real company or source."
+     },
+     {
+      "id": "ev_a3e93c9ac072",
+      "claim": "Lists speciality and gift-oriented products in its catalogue.",
+      "status": "verified",
+      "source_url": "https://example.org/illustrative/pr_demo_b",
+      "source_title": "Illustrative Prospect B — company page",
+      "excerpt": "[illustrative excerpt for: Lists speciality and gift-oriented products in its catalogue]",
+      "retrieved_at": null,
+      "produced_by": "buyer_intelligence",
+      "note": "ILLUSTRATIVE DEMO DATA — not a real company or source."
+     },
+     {
+      "id": "ev_aec47f49efe6",
+      "claim": "May be interested in premium Romanian products.",
+      "status": "inferred",
+      "source_url": null,
+      "source_title": null,
+      "excerpt": null,
+      "retrieved_at": null,
+      "produced_by": "buyer_intelligence",
+      "note": "ILLUSTRATIVE DEMO DATA — not a real company or source."
+     },
+     {
+      "id": "ev_94d843d86c5f",
+      "claim": "Whether the company is currently accepting new suppliers.",
+      "status": "unknown",
+      "source_url": null,
+      "source_title": null,
+      "excerpt": null,
+      "retrieved_at": null,
+      "produced_by": "buyer_intelligence",
+      "note": "ILLUSTRATIVE DEMO DATA — not a real company or source."
+     }
+    ],
+    "unknowns": [
+     "Currently accepting new suppliers?",
+     "Right buyer/contact person",
+     "Minimum order volumes and price expectations"
+    ]
+   },
+   "match": {
+    "prospect_id": "pr_demo_b",
+    "prospect_name": "Illustrative Prospect B",
+    "factors": {
+     "product_category_fit": {
+      "score": 86,
+      "rationale": "Based on 3 verified fact(s): Operates in the distributor channel, based in Osaka.; Imports food products from European suppliers."
+     },
+     "channel_compatibility": {
+      "score": 84,
+      "rationale": "Channel: distributor."
+     },
+     "market_positioning": {
+      "score": 82,
+      "rationale": "Premium/gift positioning signals in the dossier."
+     },
+     "distribution_capability": {
+      "score": 85,
+      "rationale": "Import and distribution role as stated."
+     },
+     "regional_relevance": {
+      "score": 65,
+      "rationale": "No direct Romanian link found; EU sourcing signals."
+     },
+     "evidence_quality": {
+      "score": 70,
+      "rationale": "3 of 5 claims verified against public sources."
+     }
+    },
+    "score": 81.0,
+    "tier": "high",
+    "rationale": "Channel: distributor in Osaka — illustrative scoring.",
+    "missing_information": [
+     "Currently accepting new suppliers?",
+     "Right buyer/contact person",
+     "Minimum order volumes and price expectations"
+    ],
+    "disclaimer": "Internal prioritisation score — not a probability that this company will buy."
+   },
+   "proposal": {
+    "id": "op_76614a178bb5",
+    "prospect_id": "pr_demo_b",
+    "prospect_name": "Illustrative Prospect B",
+    "subject_ja": "ルーマニア産スペシャルティ食品のご紹介（Carpathia Craft Foods (illustrative)）",
+    "body_ja": "Illustrative Prospect B\n【要確認：ご担当部署・ご担当者名】様\n\n拝啓　時下ますますご清栄のこととお慶び申し上げます。\n突然のご連絡にて失礼いたします。ルーマニアのCarpathia Craft Foods (illustrative)にて海外事業を担当しております【要確認：差出人氏名】と申します。\n\n貴社が【要確認：検証済みの貴社事業に関する事実】に取り組まれていることを拝見し、弊社の「Raw Carpathian Acacia Honey 250 g」が貴社の取扱商品としてお役に立てるのではないかと考え、ご連絡いたしました。\n\n「Raw Carpathian Acacia Honey 250 g」は、小規模生産による品質管理とトレーサビリティを特長とする、ルーマニア産のスペシャルティ食品です。日本市場ではまだ珍しい産地であることも、お客様への新しいご提案につながるものと存じます。\n\nつきましては、商品資料およびサンプルをお送りさせていただけますと幸いです。ご関心をお持ちいただけましたら、15分ほどオンラインにてご説明の機会を頂戴できますでしょうか。\n\nご多忙のところ誠に恐縮ではございますが、ご検討のほど何卒よろしくお願い申し上げます。\n\n敬具\n\nCarpathia Craft Foods (illustrative)\n【要確認：署名（氏名・役職・連絡先）】",
+    "back_translation_en": "To Illustrative Prospect B, [person in charge]. Dear Sir/Madam — I hope this finds your company prospering. Please forgive this sudden message. My name is [sender], responsible for international business at Carpathia Craft Foods (illustrative) in Romania. Having seen that your company is engaged in [verified fact], I am writing because I believe our 'Raw Carpathian Acacia Honey 250 g' could be useful as one of your products. It is a Romanian specialty food distinguished by small-batch quality control and traceability; Romania is still a rare origin in Japan, which may help you offer something new to your customers. May I send product materials and samples? If you are interested, could I have about 15 minutes online to explain? Thank you for considering this despite your busy schedule. Sincerely, [signature]",
+    "cultural_notes": [
+     "Illustrative prospect — practice draft only; do not send.",
+     "A modest first ask (samples, 15-minute call) suits Japanese B2B norms better than a hard sales pitch.",
+     "Attach a one-page Japanese product sheet (spec, shelf life, certifications) — buyers expect it.",
+     "Fill every 【要確認】 placeholder with a verified fact or delete the sentence before sending.",
+     "Follow up politely after 7–10 business days; silence is common and not a final 'no'.",
+     "Attach the 商品規格書 for 「ルーマニア産 Raw Carpathian Acacia Honey 250 g」 once its 8 要確認 field(s) are completed."
+    ],
+    "placeholders_to_fill": [
+     "ご担当部署・ご担当者名",
+     "差出人氏名",
+     "検証済みの貴社事業に関する事実",
+     "署名（氏名・役職・連絡先）"
+    ],
+    "simulated_objections": [
+     {
+      "objection_en": "Romanian food is unknown to our customers. How would we sell it?",
+      "objection_ja": "ルーマニアの食品はお客様にまだ馴染みがありません。どのように販売すればよいでしょうか。",
+      "suggested_response_en": "Offer storytelling material in Japanese and a small test order for a gift season.",
+      "label": "AI-simulated — not real buyer feedback"
+     },
+     {
+      "objection_en": "What is the shelf life after arrival, and can you meet Japanese labelling?",
+      "objection_ja": "到着後の賞味期限はどのくらいですか。日本の表示基準に対応できますか。",
+      "suggested_response_en": "Give exact shelf life and offer to supply data for the importer's Japanese label.",
+      "label": "AI-simulated — not real buyer feedback"
+     },
+     {
+      "objection_en": "Can you guarantee consistent quality and supply volume?",
+      "objection_ja": "品質と供給量を安定して確保できますか。",
+      "suggested_response_en": "Share certifications, batch-testing practice and realistic annual capacity.",
+      "label": "AI-simulated — not real buyer feedback"
+     }
+    ],
+    "language_issues": [],
+    "status": "draft",
+    "requires_human_review": true
+   },
+   "stage": "proposal_drafted",
+   "adjusted_score": 81.0,
+   "responses": []
+  },
+  {
+   "candidate": {
+    "id": "pr_demo_c",
+    "name": "Illustrative Prospect C",
+    "website": null,
+    "channel_type": "department_store",
+    "location": "Tokyo",
+    "discovery_source_url": null,
+    "discovery_reason": "Department-store food division (illustrative). Mock mode — not a real company.",
+    "is_illustrative": true
+   },
+   "dossier": {
+    "prospect": {
+     "id": "pr_demo_c",
+     "name": "Illustrative Prospect C",
+     "website": null,
+     "channel_type": "department_store",
+     "location": "Tokyo",
+     "discovery_source_url": null,
+     "discovery_reason": "Department-store food division (illustrative). Mock mode — not a real company.",
+     "is_illustrative": true
+    },
+    "summary": "Illustrative Prospect C: Department-store food division (illustrative). Mock mode — not a real company.",
+    "business_activities": [
+     "Operates in the department store channel, based in Tokyo.",
+     "Imports food products from European suppliers.",
+     "Lists speciality and gift-oriented products in its catalogue."
+    ],
+    "portfolio_signals": [
+     "European specialty foods",
+     "Gift-season assortments"
+    ],
+    "evidence": [
+     {
+      "id": "ev_776da4c71df6",
+      "claim": "Operates in the department store channel, based in Tokyo.",
+      "status": "verified",
+      "source_url": "https://example.org/illustrative/pr_demo_c",
+      "source_title": "Illustrative Prospect C — company page",
+      "excerpt": "[illustrative excerpt for: Operates in the department store channel, based in Tokyo.]",
+      "retrieved_at": null,
+      "produced_by": "buyer_intelligence",
+      "note": "ILLUSTRATIVE DEMO DATA — not a real company or source."
+     },
+     {
+      "id": "ev_b4e0ff17649c",
+      "claim": "Imports food products from European suppliers.",
+      "status": "verified",
+      "source_url": "https://example.org/illustrative/pr_demo_c",
+      "source_title": "Illustrative Prospect C — company page",
+      "excerpt": "[illustrative excerpt for: Imports food products from European suppliers.]",
+      "retrieved_at": null,
+      "produced_by": "buyer_intelligence",
+      "note": "ILLUSTRATIVE DEMO DATA — not a real company or source."
+     },
+     {
+      "id": "ev_2a961819d818",
+      "claim": "Lists speciality and gift-oriented products in its catalogue.",
+      "status": "verified",
+      "source_url": "https://example.org/illustrative/pr_demo_c",
+      "source_title": "Illustrative Prospect C — company page",
+      "excerpt": "[illustrative excerpt for: Lists speciality and gift-oriented products in its catalogue]",
+      "retrieved_at": null,
+      "produced_by": "buyer_intelligence",
+      "note": "ILLUSTRATIVE DEMO DATA — not a real company or source."
+     },
+     {
+      "id": "ev_aa3ab89340e5",
+      "claim": "May be interested in premium Romanian products.",
+      "status": "inferred",
+      "source_url": null,
+      "source_title": null,
+      "excerpt": null,
+      "retrieved_at": null,
+      "produced_by": "buyer_intelligence",
+      "note": "ILLUSTRATIVE DEMO DATA — not a real company or source."
+     },
+     {
+      "id": "ev_999b9d837782",
+      "claim": "Whether the company is currently accepting new suppliers.",
+      "status": "unknown",
+      "source_url": null,
+      "source_title": null,
+      "excerpt": null,
+      "retrieved_at": null,
+      "produced_by": "buyer_intelligence",
+      "note": "ILLUSTRATIVE DEMO DATA — not a real company or source."
+     }
+    ],
+    "unknowns": [
+     "Currently accepting new suppliers?",
+     "Right buyer/contact person",
+     "Minimum order volumes and price expectations"
+    ]
+   },
+   "match": {
+    "prospect_id": "pr_demo_c",
+    "prospect_name": "Illustrative Prospect C",
+    "factors": {
+     "product_category_fit": {
+      "score": 80,
+      "rationale": "Based on 3 verified fact(s): Operates in the department store channel, based in Tokyo.; Imports food products from European suppliers."
+     },
+     "channel_compatibility": {
+      "score": 82,
+      "rationale": "Channel: department_store."
+     },
+     "market_positioning": {
+      "score": 90,
+      "rationale": "Premium/gift positioning signals in the dossier."
+     },
+     "distribution_capability": {
+      "score": 60,
+      "rationale": "Import and distribution role as stated."
+     },
+     "regional_relevance": {
+      "score": 55,
+      "rationale": "No direct Romanian link found; EU sourcing signals."
+     },
+     "evidence_quality": {
+      "score": 70,
+      "rationale": "3 of 5 claims verified against public sources."
+     }
+    },
+    "score": 75.9,
+    "tier": "medium",
+    "rationale": "Channel: department store in Tokyo — illustrative scoring.",
+    "missing_information": [
+     "Currently accepting new suppliers?",
+     "Right buyer/contact person",
+     "Minimum order volumes and price expectations"
+    ],
+    "disclaimer": "Internal prioritisation score — not a probability that this company will buy."
+   },
+   "proposal": {
+    "id": "op_c7a4003b0ffa",
+    "prospect_id": "pr_demo_c",
+    "prospect_name": "Illustrative Prospect C",
+    "subject_ja": "ルーマニア産スペシャルティ食品のご紹介（Carpathia Craft Foods (illustrative)）",
+    "body_ja": "Illustrative Prospect C\n【要確認：ご担当部署・ご担当者名】様\n\n拝啓　時下ますますご清栄のこととお慶び申し上げます。\n突然のご連絡にて失礼いたします。ルーマニアのCarpathia Craft Foods (illustrative)にて海外事業を担当しております【要確認：差出人氏名】と申します。\n\n貴社が【要確認：検証済みの貴社事業に関する事実】に取り組まれていることを拝見し、弊社の「Raw Carpathian Acacia Honey 250 g」が貴社の取扱商品としてお役に立てるのではないかと考え、ご連絡いたしました。\n\n「Raw Carpathian Acacia Honey 250 g」は、小規模生産による品質管理とトレーサビリティを特長とする、ルーマニア産のスペシャルティ食品です。日本市場ではまだ珍しい産地であることも、お客様への新しいご提案につながるものと存じます。\n\nつきましては、商品資料およびサンプルをお送りさせていただけますと幸いです。ご関心をお持ちいただけましたら、15分ほどオンラインにてご説明の機会を頂戴できますでしょうか。\n\nご多忙のところ誠に恐縮ではございますが、ご検討のほど何卒よろしくお願い申し上げます。\n\n敬具\n\nCarpathia Craft Foods (illustrative)\n【要確認：署名（氏名・役職・連絡先）】",
+    "back_translation_en": "To Illustrative Prospect C, [person in charge]. Dear Sir/Madam — I hope this finds your company prospering. Please forgive this sudden message. My name is [sender], responsible for international business at Carpathia Craft Foods (illustrative) in Romania. Having seen that your company is engaged in [verified fact], I am writing because I believe our 'Raw Carpathian Acacia Honey 250 g' could be useful as one of your products. It is a Romanian specialty food distinguished by small-batch quality control and traceability; Romania is still a rare origin in Japan, which may help you offer something new to your customers. May I send product materials and samples? If you are interested, could I have about 15 minutes online to explain? Thank you for considering this despite your busy schedule. Sincerely, [signature]",
+    "cultural_notes": [
+     "Illustrative prospect — practice draft only; do not send.",
+     "A modest first ask (samples, 15-minute call) suits Japanese B2B norms better than a hard sales pitch.",
+     "Attach a one-page Japanese product sheet (spec, shelf life, certifications) — buyers expect it.",
+     "Fill every 【要確認】 placeholder with a verified fact or delete the sentence before sending.",
+     "Follow up politely after 7–10 business days; silence is common and not a final 'no'.",
+     "Attach the 商品規格書 for 「ルーマニア産 Raw Carpathian Acacia Honey 250 g」 once its 8 要確認 field(s) are completed."
+    ],
+    "placeholders_to_fill": [
+     "ご担当部署・ご担当者名",
+     "差出人氏名",
+     "検証済みの貴社事業に関する事実",
+     "署名（氏名・役職・連絡先）"
+    ],
+    "simulated_objections": [
+     {
+      "objection_en": "Romanian food is unknown to our customers. How would we sell it?",
+      "objection_ja": "ルーマニアの食品はお客様にまだ馴染みがありません。どのように販売すればよいでしょうか。",
+      "suggested_response_en": "Offer storytelling material in Japanese and a small test order for a gift season.",
+      "label": "AI-simulated — not real buyer feedback"
+     },
+     {
+      "objection_en": "What is the shelf life after arrival, and can you meet Japanese labelling?",
+      "objection_ja": "到着後の賞味期限はどのくらいですか。日本の表示基準に対応できますか。",
+      "suggested_response_en": "Give exact shelf life and offer to supply data for the importer's Japanese label.",
+      "label": "AI-simulated — not real buyer feedback"
+     },
+     {
+      "objection_en": "Can you guarantee consistent quality and supply volume?",
+      "objection_ja": "品質と供給量を安定して確保できますか。",
+      "suggested_response_en": "Share certifications, batch-testing practice and realistic annual capacity.",
+      "label": "AI-simulated — not real buyer feedback"
+     }
+    ],
+    "language_issues": [],
+    "status": "draft",
+    "requires_human_review": true
+   },
+   "stage": "proposal_drafted",
+   "adjusted_score": 75.9,
+   "responses": []
+  },
+  {
+   "candidate": {
+    "id": "pr_demo_d",
+    "name": "Illustrative Prospect D",
+    "website": null,
+    "channel_type": "e_commerce",
+    "location": "Tokyo",
+    "discovery_source_url": null,
+    "discovery_reason": "Premium gift e-commerce operator (illustrative). Mock mode — not a real company.",
+    "is_illustrative": true
+   },
+   "dossier": {
+    "prospect": {
+     "id": "pr_demo_d",
+     "name": "Illustrative Prospect D",
+     "website": null,
+     "channel_type": "e_commerce",
+     "location": "Tokyo",
+     "discovery_source_url": null,
+     "discovery_reason": "Premium gift e-commerce operator (illustrative). Mock mode — not a real company.",
+     "is_illustrative": true
+    },
+    "summary": "Illustrative Prospect D: Premium gift e-commerce operator (illustrative). Mock mode — not a real company.",
+    "business_activities": [
+     "Operates in the e commerce channel, based in Tokyo.",
+     "Imports food products from European suppliers."
+    ],
+    "portfolio_signals": [
+     "European specialty foods",
+     "Gift-season assortments"
+    ],
+    "evidence": [
+     {
+      "id": "ev_b737a4f0ed63",
+      "claim": "Operates in the e commerce channel, based in Tokyo.",
+      "status": "verified",
+      "source_url": "https://example.org/illustrative/pr_demo_d",
+      "source_title": "Illustrative Prospect D — company page",
+      "excerpt": "[illustrative excerpt for: Operates in the e commerce channel, based in Tokyo.]",
+      "retrieved_at": null,
+      "produced_by": "buyer_intelligence",
+      "note": "ILLUSTRATIVE DEMO DATA — not a real company or source."
+     },
+     {
+      "id": "ev_c16030c2a759",
+      "claim": "Imports food products from European suppliers.",
+      "status": "verified",
+      "source_url": "https://example.org/illustrative/pr_demo_d",
+      "source_title": "Illustrative Prospect D — company page",
+      "excerpt": "[illustrative excerpt for: Imports food products from European suppliers.]",
+      "retrieved_at": null,
+      "produced_by": "buyer_intelligence",
+      "note": "ILLUSTRATIVE DEMO DATA — not a real company or source."
+     },
+     {
+      "id": "ev_55f99e47b057",
+      "claim": "May be interested in premium Romanian products.",
+      "status": "inferred",
+      "source_url": null,
+      "source_title": null,
+      "excerpt": null,
+      "retrieved_at": null,
+      "produced_by": "buyer_intelligence",
+      "note": "ILLUSTRATIVE DEMO DATA — not a real company or source."
+     },
+     {
+      "id": "ev_4acca94af343",
+      "claim": "Whether the company is currently accepting new suppliers.",
+      "status": "unknown",
+      "source_url": null,
+      "source_title": null,
+      "excerpt": null,
+      "retrieved_at": null,
+      "produced_by": "buyer_intelligence",
+      "note": "ILLUSTRATIVE DEMO DATA — not a real company or source."
+     }
+    ],
+    "unknowns": [
+     "Currently accepting new suppliers?",
+     "Right buyer/contact person",
+     "Minimum order volumes and price expectations"
+    ]
+   },
+   "match": {
+    "prospect_id": "pr_demo_d",
+    "prospect_name": "Illustrative Prospect D",
+    "factors": {
+     "product_category_fit": {
+      "score": 75,
+      "rationale": "Based on 2 verified fact(s): Operates in the e commerce channel, based in Tokyo.; Imports food products from European suppliers."
+     },
+     "channel_compatibility": {
+      "score": 72,
+      "rationale": "Channel: e_commerce."
+     },
+     "market_positioning": {
+      "score": 78,
+      "rationale": "Premium/gift positioning signals in the dossier."
+     },
+     "distribution_capability": {
+      "score": 55,
+      "rationale": "Import and distribution role as stated."
+     },
+     "regional_relevance": {
+      "score": 50,
+      "rationale": "No direct Romanian link found; EU sourcing signals."
+     },
+     "evidence_quality": {
+      "score": 60,
+      "rationale": "2 of 4 claims verified against public sources."
+     }
+    },
+    "score": 68.0,
+    "tier": "medium",
+    "rationale": "Channel: e commerce in Tokyo — illustrative scoring.",
+    "missing_information": [
+     "Currently accepting new suppliers?",
+     "Right buyer/contact person",
+     "Minimum order volumes and price expectations"
+    ],
+    "disclaimer": "Internal prioritisation score — not a probability that this company will buy."
+   },
+   "proposal": null,
+   "stage": "qualified",
+   "adjusted_score": 68.0,
+   "responses": []
+  },
+  {
+   "candidate": {
+    "id": "pr_demo_e",
+    "name": "Illustrative Prospect E",
+    "website": null,
+    "channel_type": "food_service",
+    "location": "Yokohama",
+    "discovery_source_url": null,
+    "discovery_reason": "Hotel & restaurant supplier (illustrative). Mock mode — not a real company.",
+    "is_illustrative": true
+   },
+   "dossier": {
+    "prospect": {
+     "id": "pr_demo_e",
+     "name": "Illustrative Prospect E",
+     "website": null,
+     "channel_type": "food_service",
+     "location": "Yokohama",
+     "discovery_source_url": null,
+     "discovery_reason": "Hotel & restaurant supplier (illustrative). Mock mode — not a real company.",
+     "is_illustrative": true
+    },
+    "summary": "Illustrative Prospect E: Hotel & restaurant supplier (illustrative). Mock mode — not a real company.",
+    "business_activities": [
+     "Operates in the food service channel, based in Yokohama."
+    ],
+    "portfolio_signals": [
+     "European specialty foods",
+     "Gift-season assortments"
+    ],
+    "evidence": [
+     {
+      "id": "ev_5688de8d6e5a",
+      "claim": "Operates in the food service channel, based in Yokohama.",
+      "status": "verified",
+      "source_url": "https://example.org/illustrative/pr_demo_e",
+      "source_title": "Illustrative Prospect E — company page",
+      "excerpt": "[illustrative excerpt for: Operates in the food service channel, based in Yokohama.]",
+      "retrieved_at": null,
+      "produced_by": "buyer_intelligence",
+      "note": "ILLUSTRATIVE DEMO DATA — not a real company or source."
+     },
+     {
+      "id": "ev_6121f0940917",
+      "claim": "May be interested in premium Romanian products.",
+      "status": "inferred",
+      "source_url": null,
+      "source_title": null,
+      "excerpt": null,
+      "retrieved_at": null,
+      "produced_by": "buyer_intelligence",
+      "note": "ILLUSTRATIVE DEMO DATA — not a real company or source."
+     },
+     {
+      "id": "ev_2fb0f82bc74f",
+      "claim": "Whether the company is currently accepting new suppliers.",
+      "status": "unknown",
+      "source_url": null,
+      "source_title": null,
+      "excerpt": null,
+      "retrieved_at": null,
+      "produced_by": "buyer_intelligence",
+      "note": "ILLUSTRATIVE DEMO DATA — not a real company or source."
+     }
+    ],
+    "unknowns": [
+     "Currently accepting new suppliers?",
+     "Right buyer/contact person",
+     "Minimum order volumes and price expectations"
+    ]
+   },
+   "match": {
+    "prospect_id": "pr_demo_e",
+    "prospect_name": "Illustrative Prospect E",
+    "factors": {
+     "product_category_fit": {
+      "score": 60,
+      "rationale": "Based on 1 verified fact(s): Operates in the food service channel, based in Yokohama."
+     },
+     "channel_compatibility": {
+      "score": 55,
+      "rationale": "Channel: food_service."
+     },
+     "market_positioning": {
+      "score": 62,
+      "rationale": "Premium/gift positioning signals in the dossier."
+     },
+     "distribution_capability": {
+      "score": 70,
+      "rationale": "Import and distribution role as stated."
+     },
+     "regional_relevance": {
+      "score": 45,
+      "rationale": "No direct Romanian link found; EU sourcing signals."
+     },
+     "evidence_quality": {
+      "score": 50,
+      "rationale": "1 of 3 claims verified against public sources."
+     }
+    },
+    "score": 58.4,
+    "tier": "review",
+    "rationale": "Channel: food service in Yokohama — illustrative scoring.",
+    "missing_information": [
+     "Currently accepting new suppliers?",
+     "Right buyer/contact person",
+     "Minimum order volumes and price expectations"
+    ],
+    "disclaimer": "Internal prioritisation score — not a probability that this company will buy."
+   },
+   "proposal": null,
+   "stage": "researched",
+   "adjusted_score": 58.4,
+   "responses": []
+  }
+ ],
+ "shortlist": {
+  "prospect_ids": [
+   "pr_demo_a",
+   "pr_demo_b",
+   "pr_demo_c"
+  ],
+  "rationale": "Top 3 of 5 scored prospect(s) by internal fit score: Illustrative Prospect A 87.1 (high); Illustrative Prospect B 81.0 (high); Illustrative Prospect C 75.9 (medium)."
+ },
+ "followup": {
+  "steps": [
+   {
+    "prospect_id": "pr_demo_a",
+    "prospect_name": "Illustrative Prospect A",
+    "step": "Send the approved first-contact proposal",
+    "due_in_business_days": 0,
+    "channel": "email",
+    "note": "ILLUSTRATIVE — practice only. Only after a human has filled every 【要確認】 placeholder and approved the draft. Send from your own mailbox."
+   },
+   {
+    "prospect_id": "pr_demo_a",
+    "prospect_name": "Illustrative Prospect A",
+    "step": "Polite follow-up email (お伺い)",
+    "due_in_business_days": 8,
+    "channel": "email",
+    "note": "ILLUSTRATIVE — practice only. Refer to the first message, re-attach the 商品規格書 and keep the ask small. Silence is common, not a final no."
+   },
+   {
+    "prospect_id": "pr_demo_a",
+    "prospect_name": "Illustrative Prospect A",
+    "step": "Offer samples with documentation",
+    "due_in_business_days": 12,
+    "channel": "sample",
+    "note": "ILLUSTRATIVE — practice only. Offer a small sample shipment with ingredient list, shelf life and certificate copies; ask where to send it."
+   },
+   {
+    "prospect_id": "pr_demo_a",
+    "prospect_name": "Illustrative Prospect A",
+    "step": "Short courtesy call to confirm receipt",
+    "due_in_business_days": 15,
+    "channel": "phone",
+    "note": "ILLUSTRATIVE — practice only. Only if the company publishes a contact number; ask which department handles new suppliers."
+   },
+   {
+    "prospect_id": "pr_demo_a",
+    "prospect_name": "Illustrative Prospect A",
+    "step": "Propose a 15-minute online meeting or a trade-fair meeting",
+    "due_in_business_days": 25,
+    "channel": "meeting",
+    "note": "ILLUSTRATIVE — practice only. Suggest two or three time slots in Japan time, or meeting at a food trade fair the buyer attends."
+   },
+   {
+    "prospect_id": "pr_demo_a",
+    "prospect_name": "Illustrative Prospect A",
+    "step": "Close the loop and record the outcome",
+    "due_in_business_days": 45,
+    "channel": "other",
+    "note": "ILLUSTRATIVE — practice only. If there is still no reply, close politely, record 'no_reply' in the pipeline and revisit next season."
+   },
+   {
+    "prospect_id": "pr_demo_b",
+    "prospect_name": "Illustrative Prospect B",
+    "step": "Send the approved first-contact proposal",
+    "due_in_business_days": 0,
+    "channel": "email",
+    "note": "ILLUSTRATIVE — practice only. Only after a human has filled every 【要確認】 placeholder and approved the draft. Send from your own mailbox."
+   },
+   {
+    "prospect_id": "pr_demo_b",
+    "prospect_name": "Illustrative Prospect B",
+    "step": "Polite follow-up email (お伺い)",
+    "due_in_business_days": 8,
+    "channel": "email",
+    "note": "ILLUSTRATIVE — practice only. Refer to the first message, re-attach the 商品規格書 and keep the ask small. Silence is common, not a final no."
+   },
+   {
+    "prospect_id": "pr_demo_b",
+    "prospect_name": "Illustrative Prospect B",
+    "step": "Offer samples with documentation",
+    "due_in_business_days": 12,
+    "channel": "sample",
+    "note": "ILLUSTRATIVE — practice only. Offer a small sample shipment with ingredient list, shelf life and certificate copies; ask where to send it."
+   },
+   {
+    "prospect_id": "pr_demo_b",
+    "prospect_name": "Illustrative Prospect B",
+    "step": "Short courtesy call to confirm receipt",
+    "due_in_business_days": 15,
+    "channel": "phone",
+    "note": "ILLUSTRATIVE — practice only. Only if the company publishes a contact number; ask which department handles new suppliers."
+   },
+   {
+    "prospect_id": "pr_demo_b",
+    "prospect_name": "Illustrative Prospect B",
+    "step": "Propose a 15-minute online meeting or a trade-fair meeting",
+    "due_in_business_days": 25,
+    "channel": "meeting",
+    "note": "ILLUSTRATIVE — practice only. Suggest two or three time slots in Japan time, or meeting at a food trade fair the buyer attends."
+   },
+   {
+    "prospect_id": "pr_demo_b",
+    "prospect_name": "Illustrative Prospect B",
+    "step": "Close the loop and record the outcome",
+    "due_in_business_days": 45,
+    "channel": "other",
+    "note": "ILLUSTRATIVE — practice only. If there is still no reply, close politely, record 'no_reply' in the pipeline and revisit next season."
+   },
+   {
+    "prospect_id": "pr_demo_c",
+    "prospect_name": "Illustrative Prospect C",
+    "step": "Send the approved first-contact proposal",
+    "due_in_business_days": 0,
+    "channel": "email",
+    "note": "ILLUSTRATIVE — practice only. Only after a human has filled every 【要確認】 placeholder and approved the draft. Send from your own mailbox."
+   },
+   {
+    "prospect_id": "pr_demo_c",
+    "prospect_name": "Illustrative Prospect C",
+    "step": "Polite follow-up email (お伺い)",
+    "due_in_business_days": 8,
+    "channel": "email",
+    "note": "ILLUSTRATIVE — practice only. Refer to the first message, re-attach the 商品規格書 and keep the ask small. Silence is common, not a final no."
+   },
+   {
+    "prospect_id": "pr_demo_c",
+    "prospect_name": "Illustrative Prospect C",
+    "step": "Offer samples with documentation",
+    "due_in_business_days": 12,
+    "channel": "sample",
+    "note": "ILLUSTRATIVE — practice only. Offer a small sample shipment with ingredient list, shelf life and certificate copies; ask where to send it."
+   },
+   {
+    "prospect_id": "pr_demo_c",
+    "prospect_name": "Illustrative Prospect C",
+    "step": "Short courtesy call to confirm receipt",
+    "due_in_business_days": 15,
+    "channel": "phone",
+    "note": "ILLUSTRATIVE — practice only. Only if the company publishes a contact number; ask which department handles new suppliers."
+   },
+   {
+    "prospect_id": "pr_demo_c",
+    "prospect_name": "Illustrative Prospect C",
+    "step": "Propose a 15-minute online meeting or a trade-fair meeting",
+    "due_in_business_days": 25,
+    "channel": "meeting",
+    "note": "ILLUSTRATIVE — practice only. Suggest two or three time slots in Japan time, or meeting at a food trade fair the buyer attends."
+   },
+   {
+    "prospect_id": "pr_demo_c",
+    "prospect_name": "Illustrative Prospect C",
+    "step": "Close the loop and record the outcome",
+    "due_in_business_days": 45,
+    "channel": "other",
+    "note": "ILLUSTRATIVE — practice only. If there is still no reply, close politely, record 'no_reply' in the pipeline and revisit next season."
+   }
+  ],
+  "principles": [
+   "Nothing is sent by the platform: every message is sent by a person, after approval.",
+   "Business days exclude weekends and Japanese public holidays (Golden Week, Obon, New Year).",
+   "Avoid starting outreach in the last week of December or during Golden Week.",
+   "Keep each follow-up shorter than the previous one and never apply pressure.",
+   "Record every real reply in the pipeline — the ranking learns from real outcomes, never from simulations."
+  ]
+ },
+ "qa": {
+  "checks": [
+   {
+    "target": "Illustrative Prospect A",
+    "result": "flag",
+    "reason": "Illustrative prospect — not a real company; do not contact."
+   },
+   {
+    "target": "Illustrative Prospect B",
+    "result": "flag",
+    "reason": "Illustrative prospect — not a real company; do not contact."
+   },
+   {
+    "target": "Illustrative Prospect C",
+    "result": "flag",
+    "reason": "Illustrative prospect — not a real company; do not contact."
+   },
+   {
+    "target": "Illustrative Prospect D",
+    "result": "flag",
+    "reason": "Illustrative prospect — not a real company; do not contact."
+   },
+   {
+    "target": "Illustrative Prospect E",
+    "result": "flag",
+    "reason": "Illustrative prospect — not a real company; do not contact."
+   },
+   {
+    "target": "Proposal → Illustrative Prospect B",
+    "result": "flag",
+    "reason": "4 placeholder(s) must be completed by a human."
+   },
+   {
+    "target": "Proposal → Illustrative Prospect A",
+    "result": "flag",
+    "reason": "4 placeholder(s) must be completed by a human."
+   },
+   {
+    "target": "Proposal → Illustrative Prospect C",
+    "result": "flag",
+    "reason": "4 placeholder(s) must be completed by a human."
+   },
+   {
+    "target": "Run",
+    "result": "flag",
+    "reason": "Mock mode — every artifact is illustrative; do not contact or cite anything."
+   },
+   {
+    "target": "Producer → Carpathia Craft Foods (illustrative)",
+    "result": "flag",
+    "reason": "Illustrative producer profile — replace with the real company data."
+   },
+   {
+    "target": "Regulatory → Raw Carpathian Acacia Honey 250 g",
+    "result": "pass",
+    "reason": "12 topics, each linked to an official source from the curated knowledge base; all need human verification."
+   },
+   {
+    "target": "Pricing → Raw Carpathian Acacia Honey 250 g",
+    "result": "pass",
+    "reason": "Estimate from the stated EXW price; duty rate still to confirm."
+   },
+   {
+    "target": "商品規格書 → Raw Carpathian Acacia Honey 250 g",
+    "result": "flag",
+    "reason": "8 field(s) still 要確認."
+   },
+   {
+    "target": "Regulatory → Carpathian Linden Honey 400 g",
+    "result": "pass",
+    "reason": "12 topics, each linked to an official source from the curated knowledge base; all need human verification."
+   },
+   {
+    "target": "Pricing → Carpathian Linden Honey 400 g",
+    "result": "pass",
+    "reason": "Estimate from the stated EXW price; duty rate still to confirm."
+   },
+   {
+    "target": "商品規格書 → Carpathian Linden Honey 400 g",
+    "result": "flag",
+    "reason": "9 field(s) still 要確認."
+   }
+  ],
+  "verified_claims": 13,
+  "inferred_claims": 7,
+  "unknown_claims": 7,
+  "rejected_claims": 0,
+  "overall": "pass_with_flags"
+ },
+ "next_actions": [
+  {
+   "priority": 1,
+   "action": "Close readiness gap: No Japanese-language product sheet yet.",
+   "owner": "founder",
+   "related_prospect_id": null
+  },
+  {
+   "priority": 1,
+   "action": "Verify 4 regulatory topics with an importer or customs broker before quoting prices.",
+   "owner": "founder",
+   "related_prospect_id": null
+  },
+  {
+   "priority": 1,
+   "action": "Replace illustrative prospects with real, verified companies (live mode or curated seed file).",
+   "owner": "founder",
+   "related_prospect_id": null
+  },
+  {
+   "priority": 1,
+   "action": "Replace the illustrative producer profile with your real company and product data.",
+   "owner": "founder",
+   "related_prospect_id": null
+  },
+  {
+   "priority": 1,
+   "action": "Confirm 2 blocker topic(s) for Raw Carpathian Acacia Honey 250 g with an importer or customs broker: Food Sanitation Act — import notification; Japanese labelling — Food Labeling Act / Food Labeling Standards",
+   "owner": "founder",
+   "related_prospect_id": null
+  },
+  {
+   "priority": 1,
+   "action": "Confirm 2 blocker topic(s) for Carpathian Linden Honey 400 g with an importer or customs broker: Food Sanitation Act — import notification; Japanese labelling — Food Labeling Act / Food Labeling Standards",
+   "owner": "founder",
+   "related_prospect_id": null
+  },
+  {
+   "priority": 2,
+   "action": "Complete 4 placeholder(s) and approve the proposal to Illustrative Prospect B.",
+   "owner": "founder",
+   "related_prospect_id": "pr_demo_b"
+  },
+  {
+   "priority": 2,
+   "action": "Complete 4 placeholder(s) and approve the proposal to Illustrative Prospect A.",
+   "owner": "founder",
+   "related_prospect_id": "pr_demo_a"
+  },
+  {
+   "priority": 2,
+   "action": "Complete 4 placeholder(s) and approve the proposal to Illustrative Prospect C.",
+   "owner": "founder",
+   "related_prospect_id": "pr_demo_c"
+  },
+  {
+   "priority": 2,
+   "action": "Complete 8 要確認 field(s) of the 商品規格書 for Raw Carpathian Acacia Honey 250 g.",
+   "owner": "founder",
+   "related_prospect_id": null
+  },
+  {
+   "priority": 2,
+   "action": "Complete 9 要確認 field(s) of the 商品規格書 for Carpathian Linden Honey 400 g.",
+   "owner": "founder",
+   "related_prospect_id": null
+  },
+  {
+   "priority": 3,
+   "action": "Record every real buyer reply in the pipeline so prioritisation learns from the market.",
+   "owner": "buyer",
+   "related_prospect_id": null
+  },
+  {
+   "priority": 3,
+   "action": "Look up the applied import duty (MFN vs EU–Japan EPA) for Raw Carpathian Acacia Honey 250 g's HS code and update the calculator.",
+   "owner": "founder",
+   "related_prospect_id": null
+  },
+  {
+   "priority": 3,
+   "action": "Look up the applied import duty (MFN vs EU–Japan EPA) for Carpathian Linden Honey 400 g's HS code and update the calculator.",
+   "owner": "founder",
+   "related_prospect_id": null
+  }
+ ],
+ "telemetry_summary": {
+  "calls": 13,
+  "live_calls": 0,
+  "prompt_tokens": 0,
+  "completion_tokens": 0,
+  "models": []
+ }
+}

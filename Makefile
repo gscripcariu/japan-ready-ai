@@ -24,4 +24,4 @@ lint: ## Check code style
 	ruff check .
 
 demo-data: ## Regenerate the offline demo data the web app falls back to
-	python scripts/export_demo_run.py
+	python scripts/export_demo_workspace.py
