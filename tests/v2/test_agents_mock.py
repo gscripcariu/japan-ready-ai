@@ -151,10 +151,11 @@ def test_multi_product_job_adds_category_specific_rules(settings):
     ]})
     run = run_dag(HANDLERS, initial_tasks, Project(company=company), settings)
     assert not run.errors
-    reg = _get(run, "regulatory", "p2", RegulatoryChecklist)
+    wine = f"p{len(company.products)}"  # the wine is the last product, whatever the demo company holds
+    reg = _get(run, "regulatory", wine, RegulatoryChecklist)
     assert reg.category == "Wine & spirits"
     assert any("Liquor Tax" in i.topic for i in reg.items)
-    price = _get(run, "pricing", "p2", LandedCostScenario)
+    price = _get(run, "pricing", wine, LandedCostScenario)
     assert price.input.consumption_tax_pct == 10.0
     assert price.assumptions[0].startswith("PLACEHOLDER EXW price")     # RON price is never converted silently
     qa = _get(run, "qa", "main", QAReport)

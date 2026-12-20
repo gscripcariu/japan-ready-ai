@@ -51,10 +51,10 @@ def test_mock_answer_is_extractive_and_cited(workspace):
     settings = Settings(jra_mode="mock")
     res = answer(store, settings, job, "What is the estimated landed cost and shelf price?")
     assert res.grounded and res.mode == "mock"
-    assert res.citations[0].ref == "pricing:p1"
+    assert res.citations[0].ref.startswith("pricing:p")  # the demo company has several products
     assert "¥" in res.answer and "[1]" in res.answer
     reg = answer(store, settings, job, "Which import notification does the Food Sanitation Act require?")
-    assert reg.grounded and reg.citations[0].ref.startswith("regulatory:p1#")
+    assert reg.grounded and reg.citations[0].ref.startswith("regulatory:p")
     assert reg.citations[0].url.startswith("https://www.mhlw.go.jp/")
 
 
@@ -84,10 +84,10 @@ def test_live_answer_drops_invalid_citations(workspace):
     llm, seen = _llm({"answer": "The shelf price is an estimate [1][99].", "citations": [1, 99, 1], "grounded": True})
     res = answer(store, llm.settings, job, "What is the estimated shelf price?", llm=llm)
     assert res.grounded and res.mode == "live"
-    assert [c.ref for c in res.citations] == ["pricing:p1"]
+    assert len(res.citations) == 1 and res.citations[0].ref.startswith("pricing:p")   # [99] dropped, duplicate merged
     assert "[99]" not in res.answer and "[1]" in res.answer
     prompt = seen[0]["messages"][1]["content"]
-    assert "PASSAGES:" in prompt and "[1] (pricing:p1" in prompt
+    assert "PASSAGES:" in prompt and f"[1] ({res.citations[0].ref}" in prompt
 
 
 def test_live_answer_without_valid_citations_is_not_grounded(workspace):
