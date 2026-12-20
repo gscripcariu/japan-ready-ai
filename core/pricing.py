@@ -23,6 +23,8 @@ cost chain; only the consumer-facing consumption tax on the shelf price is shown
 """
 from __future__ import annotations
 
+from typing import Literal
+
 from core.contracts import CostLine, LandedCostInput, LandedCostScenario
 
 MAX_MARGIN_PCT = 95.0  # a margin on selling price of 100% or more has no finite price
@@ -38,7 +40,8 @@ def _r(v: float) -> float:
     return round(v, 2)
 
 
-def calculate(inp: LandedCostInput, product_name: str) -> LandedCostScenario:
+def calculate(inp: LandedCostInput, product_name: str,
+              exw_price_source: Literal["producer", "default"] = "default") -> LandedCostScenario:
     """Compute the landed cost and shelf price for one retail unit. Raises ValueError for a margin ≥ 95%."""
     fx = inp.fx_eur_jpy
     exw = inp.exw_price_eur * fx
@@ -95,4 +98,5 @@ def calculate(inp: LandedCostInput, product_name: str) -> LandedCostScenario:
         product_name=product_name, input=inp, lines=lines, landed_cost_jpy=_r(landed),
         importer_price_jpy=_r(importer_price), wholesale_price_jpy=_r(wholesale_price), shelf_price_jpy=_r(shelf),
         shelf_price_multiple=round(shelf / exw, 2), assumptions=assumptions,
+        exw_price_source=exw_price_source,
     )

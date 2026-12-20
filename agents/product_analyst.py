@@ -54,7 +54,7 @@ class ProductAnalyst(Agent):
             gaps.append("No certifications listed (e.g. HACCP/ISO 22000/IFS) — importers will ask.")
         if not p.shelf_life:
             gaps.append("Shelf life not stated — critical for sea-freight to Japan (4–6 weeks).")
-        if not p.price_range_eur:
+        if not p.price_range_eur and p.exw_price_eur is None:
             gaps.append("No export price list (EXW/FOB) prepared.")
         gaps.append("No Japanese-language product sheet yet.")
         score = max(30, 85 - 10 * (len(gaps) - 1))

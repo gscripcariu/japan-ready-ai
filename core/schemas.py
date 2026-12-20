@@ -59,6 +59,9 @@ class ProductInput(BaseModel):
     category: str = Field(examples=["honey", "cheese", "charcuterie", "wine", "preserves"])
     certifications: list[str] = Field(default_factory=list)
     price_range_eur: str | None = None
+    exw_price_eur: float | None = Field(
+        default=None, gt=0, description="Optional ex-works price per retail unit, entered by the producer."
+    )
     shelf_life: str | None = None
     min_order_quantity: str | None = None
     packaging: str | None = None

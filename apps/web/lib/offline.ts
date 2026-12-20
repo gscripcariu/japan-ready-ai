@@ -47,6 +47,7 @@ export function calculateLandedCostOffline(input: LandedCostInput, productName: 
       "Computed in your browser for the offline demo — connect the API for the server-side model.",
       "Margins are orientation values, not quotes from any buyer.",
     ],
+    exw_price_source: "default",
     is_estimate: true,
   };
 }

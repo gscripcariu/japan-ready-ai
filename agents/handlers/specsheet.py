@@ -66,7 +66,9 @@ def build_fields(product: ProductInput, company: CompanyProfile, name_ja: str) -
         _field("HSコード", "HS code", None),
         _field("認証", "Certifications", ", ".join(product.certifications)),
         _field("最低発注数量", "Minimum order quantity", product.min_order_quantity),
-        _field("価格条件", "Price terms", product.price_range_eur),
+        _field("価格条件", "Price terms",
+               product.price_range_eur
+               or (f"EXW {product.exw_price_eur:.2f} € per unit" if product.exw_price_eur is not None else None)),
     ]
 
 

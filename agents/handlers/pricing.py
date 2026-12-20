@@ -38,15 +38,18 @@ def parse_exw_eur(price_range: str | None) -> float | None:
 def handle(ctx: TaskContext, task: Task) -> HandlerResult:
     key = product_key(task.params, task.key)
     product = product_of(company_of(ctx), key)
-    exw = parse_exw_eur(product.price_range_eur)
+    entered = product.exw_price_eur
+    exw = entered if entered is not None else parse_exw_eur(product.price_range_eur)
     is_alcohol = classify_category(product.category, product.name, product.description) == "alcohol"
     inp = LandedCostInput(exw_price_eur=exw or PLACEHOLDER_EXW_EUR, fx_eur_jpy=ctx.project.settings.fx_eur_jpy,
                           consumption_tax_pct=10.0 if is_alcohol else 8.0)
-    scenario = calculate(inp, product.name)
+    scenario = calculate(inp, product.name, exw_price_source="producer" if entered is not None else "default")
     if exw is None:
         scenario.assumptions.insert(0, f"{PLACEHOLDER_NOTE}: {PLACEHOLDER_EXW_EUR:.2f} € — no EUR price could be "
                                        f"read from '{product.price_range_eur or 'not provided'}'. Enter the real "
                                        "EXW price in the calculator.")
+    elif entered is not None:
+        scenario.assumptions.insert(0, f"EXW {exw:.2f} € = price from producer (entered for this product).")
     else:
         scenario.assumptions.insert(0, f"EXW {exw:.2f} € = midpoint of the stated price range "
                                        f"'{product.price_range_eur}'.")

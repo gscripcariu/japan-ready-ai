@@ -220,6 +220,9 @@ class LandedCostScenario(BaseModel):
     shelf_price_jpy: float = Field(description="Estimated consumer price incl. consumption tax.")
     shelf_price_multiple: float = Field(description="Shelf price ÷ EXW price in JPY.")
     assumptions: list[str]
+    exw_price_source: Literal["producer", "default"] = Field(
+        default="default", description="'producer' when the EXW price was entered by the producer; otherwise 'default'."
+    )
     is_estimate: Literal[True] = True
 
 

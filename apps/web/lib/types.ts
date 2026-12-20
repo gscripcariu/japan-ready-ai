@@ -24,6 +24,7 @@ export interface ProductInput {
   category: string;
   certifications: string[];
   price_range_eur?: string | null;
+  exw_price_eur?: number | null;
   shelf_life?: string | null;
   min_order_quantity?: string | null;
   packaging?: string | null;
@@ -283,6 +284,7 @@ export interface LandedCostScenario {
   shelf_price_jpy: number;
   shelf_price_multiple: number;
   assumptions: string[];
+  exw_price_source: "producer" | "default";
   is_estimate: true;
 }
 

@@ -34,6 +34,10 @@ export function ProductsTab({ ctx }: { ctx: Ctx }) {
 
 function ProductDetail({ product, ctx }: { product: ProductView; ctx: Ctx }) {
   const { intel, input } = product;
+  const priceSource = product.pricing?.exw_price_source ?? (input.exw_price_eur != null ? "producer" : "default");
+  const priceText = input.exw_price_eur != null
+    ? `EXW ${input.exw_price_eur.toFixed(2)} € per unit`
+    : input.price_range_eur;
   return (
     <div className="grid min-w-0 gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
       <Panel eyebrow={`Product ${product.key.toUpperCase()} · ${input.category}`} title={input.name} className="xl:col-span-2">
@@ -57,7 +61,16 @@ function ProductDetail({ product, ctx }: { product: ProductView; ctx: Ctx }) {
               </>
             )}
             <dl className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2 text-[13px]">
-              {([["Price", input.price_range_eur], ["Shelf life", input.shelf_life], ["MOQ", input.min_order_quantity], ["Packaging", input.packaging]] as const).map(([k, v]) => (
+              <div>
+                <dt className="text-[var(--ink-3)]">Price</dt>
+                <dd className={priceText ? "" : "text-[var(--ink-3)] italic"}>
+                  {priceText || "not given"}
+                  <span className={`badge ml-1.5 align-middle ${priceSource === "producer" ? "b-neutral" : "b-inferred"}`}>
+                    {priceSource === "producer" ? "price from producer" : "default assumption"}
+                  </span>
+                </dd>
+              </div>
+              {([["Shelf life", input.shelf_life], ["MOQ", input.min_order_quantity], ["Packaging", input.packaging]] as const).map(([k, v]) => (
                 <div key={k}><dt className="text-[var(--ink-3)]">{k}</dt><dd className={v ? "" : "text-[var(--ink-3)] italic"}>{v || "not given"}</dd></div>
               ))}
             </dl>
@@ -225,9 +238,17 @@ function Pricing({ product, ctx }: { product: ProductView; ctx: Ctx }) {
   }
 
   const groups = ["Shipment", "Japan", "Margins"];
+  const source = scenario?.exw_price_source ?? (product.input.exw_price_eur != null ? "producer" : "default");
   return (
     <Panel eyebrow="Pricing analyst · 価格" title="Landed cost → shelf price" className="xl:col-span-2"
-      right={<span className="badge b-inferred">Estimate</span>}>
+      right={
+        <span className="flex flex-wrap items-center gap-1.5">
+          <span className={`badge ${source === "producer" ? "b-neutral" : "b-inferred"}`}>
+            {source === "producer" ? "price from producer" : "default assumption"}
+          </span>
+          <span className="badge b-inferred">Estimate</span>
+        </span>
+      }>
       <div className="grid min-w-0 gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)]">
         <form onSubmit={calc} className="min-w-0" aria-label="Pricing inputs">
           {groups.map((g) => (

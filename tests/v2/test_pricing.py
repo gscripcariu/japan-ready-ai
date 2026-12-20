@@ -1,9 +1,20 @@
 """core/pricing.py — transparent landed-cost arithmetic, and the Pricing Strategist's input derivation."""
 import pytest
 
+from agents.handlers import pricing as pricing_handler
 from agents.handlers.pricing import PLACEHOLDER_NOTE, parse_exw_eur
-from core.contracts import LandedCostInput, LandedCostScenario
+from core.config import Settings
+from core.contracts import (
+    CompanyProfile,
+    Job,
+    LandedCostInput,
+    LandedCostScenario,
+    ProductInput,
+    Project,
+    Task,
+)
 from core.pricing import calculate
+from tests.v2.fakes import FakeStore, make_ctx
 
 
 def _inp(**kw) -> LandedCostInput:
@@ -71,3 +82,41 @@ def test_parse_exw_eur(text, expected):
 
 def test_placeholder_marker_is_stable():
     assert PLACEHOLDER_NOTE == "PLACEHOLDER EXW price"
+
+
+def test_calculate_defaults_price_source_to_default():
+    assert calculate(_inp(), "X").exw_price_source == "default"
+    assert calculate(_inp(), "X", exw_price_source="producer").exw_price_source == "producer"
+
+
+def _run_pricing(product: ProductInput) -> LandedCostScenario:
+    settings = Settings(jra_mode="mock", search_provider="none")
+    project = Project(company=CompanyProfile(name="Producer", description="Test", products=[product]))
+    store, job = FakeStore(), Job(project_id=project.id, mode="mock")
+    ctx = make_ctx(store, settings, project, job, agent="Pricing Strategist", task_key="pricing:p1")
+    task = Task(job_id=job.id, key="pricing:p1", kind="pricing", params={"product": "p1"})
+    pricing_handler.handle(ctx, task)
+    return LandedCostScenario.model_validate(store.get_artifact(job.id, "pricing", "p1").data)
+
+
+def test_pricing_agent_prefers_entered_exw_price_over_price_range():
+    s = _run_pricing(ProductInput(name="Honey", description="Raw honey", category="honey",
+                                  price_range_eur="EXW 6–8 € per jar", exw_price_eur=4.5))
+    assert s.input.exw_price_eur == 4.5
+    assert s.exw_price_source == "producer"
+    assert s.assumptions[0].startswith("EXW 4.50 € = price from producer")
+    assert not any(PLACEHOLDER_NOTE in a for a in s.assumptions)
+
+
+def test_pricing_agent_falls_back_to_price_range_then_placeholder():
+    ranged = _run_pricing(ProductInput(name="Honey", description="Raw honey", category="honey",
+                                       price_range_eur="EXW 6–8 € per jar"))
+    assert ranged.input.exw_price_eur == 7.0 and ranged.exw_price_source == "default"
+    missing = _run_pricing(ProductInput(name="Honey", description="Raw honey", category="honey"))
+    assert missing.exw_price_source == "default"
+    assert any(PLACEHOLDER_NOTE in a for a in missing.assumptions)
+
+
+def test_product_input_rejects_non_positive_exw_price():
+    with pytest.raises(ValueError):
+        ProductInput(name="Honey", description="Raw honey", category="honey", exw_price_eur=0)

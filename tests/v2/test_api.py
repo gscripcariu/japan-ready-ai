@@ -188,6 +188,16 @@ def test_create_project_validation(make_client):
     assert r.json()["website_url"] == "https://example.ro" and r.json()["settings"]["top_proposals"] == 2
     p = _project(client)
     assert p["company"]["products"][0]["name"] == "Acacia Honey 250 g"
+    priced = client.post("/projects", json={"company": {
+        "name": "Test Producer", "description": "Illustrative producer",
+        "products": [{"name": "Acacia Honey 250 g", "description": "Raw honey", "category": "honey",
+                      "exw_price_eur": 7.5}]}})
+    assert priced.status_code == 200 and priced.json()["company"]["products"][0]["exw_price_eur"] == 7.5
+    bad_price = client.post("/projects", json={"company": {
+        "name": "Test Producer", "description": "Illustrative producer",
+        "products": [{"name": "Acacia Honey 250 g", "description": "Raw honey", "category": "honey",
+                      "exw_price_eur": 0}]}})
+    assert bad_price.status_code == 422
     assert client.get(f"/projects/{p['id']}").json()["id"] == p["id"]
     assert {x["id"] for x in client.get("/projects").json()} >= {p["id"], r.json()["id"]}
     assert client.get("/projects/prj_missing").status_code == 404

@@ -7,12 +7,12 @@ import { api, errorText, workspaceHref } from "@/lib/api";
 import type { CompanyProfile, ProductInput, ProjectCreate } from "@/lib/types";
 
 type Mode = "website" | "manual";
-type ProductRow = { id: number; name: string; category: string; description: string; certifications: string; price: string; shelf: string; moq: string; packaging: string };
+type ProductRow = { id: number; name: string; category: string; description: string; certifications: string; price: string; exw: string; shelf: string; moq: string; packaging: string };
 type Errors = Record<string, string>;
 
 const CATEGORIES = ["honey", "cheese", "charcuterie", "wine", "spirits", "preserves", "confectionery", "oils", "bakery", "other"];
 let rowId = 1;
-const emptyRow = (): ProductRow => ({ id: rowId++, name: "", category: "honey", description: "", certifications: "", price: "", shelf: "", moq: "", packaging: "" });
+const emptyRow = (): ProductRow => ({ id: rowId++, name: "", category: "honey", description: "", certifications: "", price: "", exw: "", shelf: "", moq: "", packaging: "" });
 
 export default function NewAnalysis() {
   const router = useRouter();
@@ -30,8 +30,8 @@ export default function NewAnalysis() {
   function fillExample() {
     setCompany({ name: "Carpathia Craft Foods (illustrative)", description: "Illustrative family producer of raw honey from the Carpathian foothills, selling in Romania and Germany.", country: "Romania", website: "", objectives: "Sign one Japanese importer for a 2027 gift-season test order.", illustrative: true });
     setRows([
-      { id: rowId++, name: "Raw Carpathian Acacia Honey 250 g", category: "honey", description: "Single-origin raw acacia honey, slow to crystallise, glass jar, batch-traceable.", certifications: "HACCP (to confirm)", price: "EXW 6–8 € per jar", shelf: "24 months", moq: "1 pallet", packaging: "250 g glass jar, gift box option" },
-      { id: rowId++, name: "Linden Blossom Honey 400 g", category: "honey", description: "Raw linden honey with a fresh, mentholated note; creamed texture.", certifications: "EU organic (to confirm)", price: "EXW 7–9 € per jar", shelf: "24 months", moq: "", packaging: "400 g glass jar" },
+      { id: rowId++, name: "Raw Carpathian Acacia Honey 250 g", category: "honey", description: "Single-origin raw acacia honey, slow to crystallise, glass jar, batch-traceable.", certifications: "HACCP (to confirm)", price: "EXW 6–8 € per jar", exw: "7", shelf: "24 months", moq: "1 pallet", packaging: "250 g glass jar, gift box option" },
+      { id: rowId++, name: "Linden Blossom Honey 400 g", category: "honey", description: "Raw linden honey with a fresh, mentholated note; creamed texture.", certifications: "EU organic (to confirm)", price: "EXW 7–9 € per jar", exw: "", shelf: "24 months", moq: "", packaging: "400 g glass jar" },
     ]);
   }
 
@@ -52,6 +52,10 @@ export default function NewAnalysis() {
       rows.forEach((r) => {
         if (!r.name.trim()) e[`p${r.id}.name`] = "Product name is required.";
         if (r.description.trim().length < 5) e[`p${r.id}.description`] = "Add a short description.";
+        if (r.exw.trim()) {
+          const exw = Number(r.exw);
+          if (!Number.isFinite(exw) || exw <= 0 || exw > 100000) e[`p${r.id}.exw`] = "Enter a positive EUR amount, e.g. 7.50.";
+        }
       });
     }
     const mp = Number(settings.max_prospects);
@@ -84,7 +88,8 @@ export default function NewAnalysis() {
       const products: ProductInput[] = rows.map((r) => ({
         name: r.name.trim(), description: r.description.trim(), category: r.category,
         certifications: r.certifications.split(/[,;]/).map((s) => s.trim()).filter(Boolean),
-        price_range_eur: r.price.trim() || null, shelf_life: r.shelf.trim() || null,
+        price_range_eur: r.price.trim() || null, exw_price_eur: r.exw.trim() ? Number(r.exw) : null,
+        shelf_life: r.shelf.trim() || null,
         min_order_quantity: r.moq.trim() || null, packaging: r.packaging.trim() || null,
       }));
       const c: CompanyProfile = {
@@ -209,6 +214,10 @@ export default function NewAnalysis() {
                           <span className="hidden group-open:inline">− Fewer details</span>
                         </summary>
                         <div className="mt-3 grid gap-3 sm:grid-cols-2">
+                          <Field id={`p${r.id}.exw`} label="Ex-works price (EUR, optional)" error={errors[`p${r.id}.exw`]} hint="Per unit. If given, the pricing agent uses it instead of the price range.">
+                            <input id={`f-p${r.id}.exw`} type="number" inputMode="decimal" step="0.01" min={0} className="input num" placeholder="7.50" value={r.exw}
+                              onChange={(e) => setRow(r.id, { exw: e.target.value })} aria-invalid={!!errors[`p${r.id}.exw`]} aria-describedby={`h-p${r.id}.exw e-p${r.id}.exw`} />
+                          </Field>
                           <Field id={`p${r.id}.price`} label="EXW price range (EUR)"><input id={`f-p${r.id}.price`} className="input" placeholder="EXW 6–8 € per jar" value={r.price} onChange={(e) => setRow(r.id, { price: e.target.value })} /></Field>
                           <Field id={`p${r.id}.shelf`} label="Shelf life"><input id={`f-p${r.id}.shelf`} className="input" placeholder="24 months" value={r.shelf} onChange={(e) => setRow(r.id, { shelf: e.target.value })} /></Field>
                           <Field id={`p${r.id}.certs`} label="Certifications" hint="Comma-separated"><input id={`f-p${r.id}.certs`} className="input" placeholder="HACCP, EU organic" value={r.certifications} onChange={(e) => setRow(r.id, { certifications: e.target.value })} /></Field>
