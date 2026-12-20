@@ -1,0 +1,33 @@
+# Render Blueprint — deploys the API from Dockerfile.api.
+# In Render: New → Blueprint → pick this repository. Fill the secret values when asked.
+services:
+  - type: web
+    name: japan-ready-ai-api
+    runtime: docker
+    dockerfilePath: ./Dockerfile.api
+    healthCheckPath: /health
+    envVars:
+      - key: JRA_MODE
+        value: live
+      - key: FIREWORKS_API_KEY
+        sync: false
+      - key: FIREWORKS_MODEL
+        sync: false
+      - key: FIREWORKS_MODEL_LOCALIZATION
+        sync: false
+      - key: SEARCH_PROVIDER
+        value: seed
+      - key: STORAGE_BACKEND
+        value: supabase
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_KEY
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false          # e.g. https://japan-ready-ai.vercel.app
+      - key: API_KEY
+        sync: false
+      - key: MAX_RUNS_PER_HOUR
+        value: "30"
+      - key: HTTP_USER_AGENT
+        value: "JapanReadyAI-Research/0.1 (+contact: projects@spacehub.ro)"

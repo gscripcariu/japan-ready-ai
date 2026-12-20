@@ -1,0 +1,9 @@
+apps/web/node_modules
+apps/web/.next
+apps/web/out
+web_dist
+data/local_store.json
+tests
+docs/screenshots
+nexus-evidence
+.github

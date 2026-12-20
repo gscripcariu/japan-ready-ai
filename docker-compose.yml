@@ -1,0 +1,16 @@
+# One command to run everything locally:  docker compose up --build
+services:
+  api:
+    build: { context: ., dockerfile: Dockerfile.api }
+    env_file: .env
+    ports: ["8000:8000"]
+    volumes: ["./data:/app/data"]
+  web:
+    image: node:22-alpine
+    working_dir: /web
+    command: sh -c "npm install && npm run dev -- -H 0.0.0.0"
+    environment:
+      NEXT_PUBLIC_API_URL: http://localhost:8000
+    ports: ["3000:3000"]
+    volumes: ["./apps/web:/web"]
+    depends_on: [api]

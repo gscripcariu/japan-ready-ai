@@ -1,0 +1,54 @@
+{
+  "_note": "Test PROFILES only — illustrative producers, not real companies, and not assertions that any product has Japanese import approval.",
+  "cases": [
+    {
+      "id": "honey",
+      "company": {
+        "name": "Test Profile — Premium Honey Producer", "is_illustrative": true,
+        "description": "Raw acacia and linden honey from the Carpathians, family apiary.",
+        "products": [{"name": "Raw Acacia Honey 250 g", "category": "honey",
+                      "description": "Single-origin raw acacia honey, glass jar.",
+                      "certifications": ["HACCP"], "shelf_life": "24 months", "price_range_eur": "EXW 6-8 €"}]
+      }
+    },
+    {
+      "id": "cheese",
+      "company": {
+        "name": "Test Profile — Speciality Cheese Producer", "is_illustrative": true,
+        "description": "Aged sheep cheese from Transylvania.",
+        "products": [{"name": "Aged Sheep Cheese in Fir Bark", "category": "cheese",
+                      "description": "Traditional sheep cheese matured in fir bark.", "certifications": []}]
+      }
+    },
+    {
+      "id": "traditional",
+      "company": {
+        "name": "Test Profile — Traditional Romanian Food Producer", "is_illustrative": true,
+        "description": "Zacuscă and traditional vegetable preserves.",
+        "products": [{"name": "Zacuscă 300 g", "category": "preserves",
+                      "description": "Roasted aubergine and pepper spread, no additives.",
+                      "certifications": ["IFS Food"], "shelf_life": "18 months"}]
+      }
+    },
+    {
+      "id": "organic",
+      "company": {
+        "name": "Test Profile — Premium Organic Producer", "is_illustrative": true,
+        "description": "Organic sea-buckthorn juices and syrups.",
+        "products": [{"name": "Organic Sea-Buckthorn Syrup", "category": "juice",
+                      "description": "EU-organic certified sea-buckthorn syrup.",
+                      "certifications": ["EU Organic"], "shelf_life": "12 months"}]
+      }
+    },
+    {
+      "id": "ingredient",
+      "company": {
+        "name": "Test Profile — Food Ingredient Supplier", "is_illustrative": true,
+        "description": "Cold-pressed sunflower and walnut oils for food manufacturers.",
+        "products": [{"name": "Cold-Pressed Walnut Oil (bulk)", "category": "edible oil",
+                      "description": "Cold-pressed walnut oil in 20 L containers.",
+                      "certifications": ["ISO 22000"], "price_range_eur": "on request"}]
+      }
+    }
+  ]
+}

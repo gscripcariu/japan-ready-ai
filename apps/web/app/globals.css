@@ -1,0 +1,49 @@
+@import "tailwindcss";
+
+/* Japan-Ready AI — restrained, Japanese-inspired system:
+   warm washi off-white, sumi charcoal, shu vermilion accent, quiet grid. */
+:root {
+  --paper: #f7f4ee;
+  --paper-2: #efeae1;
+  --ink: #22201c;
+  --ink-2: #5b564d;
+  --line: #ddd6c9;
+  --shu: #c8432b;
+  --matcha: #5f7a4a;
+  --ochre: #b8862e;
+  --ai: #3c5a78;
+}
+
+html, body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Inter", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+body {
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 96px 96px;
+  background-position: -1px -1px;
+  background-attachment: fixed;
+}
+@layer components {
+.panel { background: rgba(255, 255, 255, 0.82); border: 1px solid var(--line); border-radius: 6px; }
+.eyebrow { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-2); }
+.jp { font-family: "Hiragino Mincho ProN", "Noto Serif JP", "Yu Mincho", serif; line-height: 2; }
+.btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 4px;
+       font-size: 14px; border: 1px solid var(--ink); }
+.btn-primary { background: var(--ink); color: var(--paper); }
+.btn-primary:hover { background: var(--shu); border-color: var(--shu); }
+.btn-ghost:hover { background: var(--paper-2); }
+.badge { display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 999px; border: 1px solid; white-space: nowrap; }
+.b-verified { color: var(--matcha); border-color: var(--matcha); background: #eef3e9; }
+.b-inferred { color: var(--ochre); border-color: var(--ochre); background: #f8f1e2; }
+.b-unknown  { color: var(--ai); border-color: var(--ai); background: #e9eef3; }
+.b-rejected { color: var(--shu); border-color: var(--shu); background: #f8e9e5; }
+.placeholder { background: #f8e9e5; color: var(--shu); border-bottom: 1px dashed var(--shu); padding: 0 2px; }
+}
+
+input, textarea, select { background: white; border: 1px solid var(--line); border-radius: 4px; padding: 8px 10px; width: 100%; }
+input:focus, textarea:focus { outline: 2px solid var(--shu); outline-offset: -1px; }

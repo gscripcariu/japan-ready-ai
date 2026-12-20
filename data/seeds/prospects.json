@@ -1,0 +1,21 @@
+{
+  "_instructions": "Japanese prospects researched from public sources on 20 Dec 2026 (see docs/PROSPECT_RESEARCH.md). Every URL is the company's own website as it appeared in a public source. The founder confirms each company before any outreach. Add or remove entries freely; run scripts/validate_seeds.py after editing.",
+  "prospects": [
+    {"name": "Foods Marketing International Co., Ltd.", "url": "https://www.fmi-ltd.jp/", "channel_type": "importer", "location": "Tokyo (Shibuya)",
+     "why": "Importer listed for honey, sugars & spreads; showcases honey from a European (Swiss) supplier. Source: bestfoodimporters.com company page."},
+    {"name": "French F&B Japan (Classic Fine Foods Japan)", "url": "https://www.classicfinefoods.jp/", "channel_type": "importer", "location": "Tokyo (Ota)",
+     "why": "Fine-food importer supplying restaurants, hotels, department stores and gourmet outlets; ~80% of products European. Sources: CCI France Japon; bestfoodimporters.com."},
+    {"name": "モンテ物産株式会社 (Monte Bussan)", "url": "https://www.montebussan.co.jp/", "channel_type": "importer", "location": "Tokyo (Shibuya)",
+     "why": "Specialist importer of Italian food and wine since 1977 (pasta, olive oil, cheese, preserves). Source: company press releases."},
+    {"name": "株式会社野澤組 (Nosawa & Co.)", "url": "https://www.nosawa.co.jp/company/outline/", "channel_type": "trading_company", "location": "Tokyo (Chiyoda)",
+     "why": "Trading house (est. 1869) importing natural cheese, butter, pasta and olive oil, mainly European. Sources: Nissyoku cheese features; company profile."},
+    {"name": "株式会社ラクト・ジャパン (Lacto Japan)", "url": "https://www.lactojapan.com/ja/index.html", "channel_type": "trading_company", "location": "Tokyo (Chuo)",
+     "why": "Dairy and cheese import trading company with a broad European supplier network. Sources: JETRO trading-company list; Nissyoku cheese features."},
+    {"name": "国分グループ本社株式会社 (Kokubu Group)", "url": "https://www.kokubu.co.jp/", "channel_type": "distributor", "location": "Tokyo (Chuo)",
+     "why": "One of Japan's largest food and beverage wholesalers (food, alcohol, confectionery, frozen). Source: JETRO trading-company sheet."},
+    {"name": "日仏商事株式会社 (Nichifutsu Shoji)", "url": "https://www.nichifutsu.co.jp/", "channel_type": "importer", "location": "Kobe",
+     "why": "Importer of bakery/pastry ingredients and wine, French-focused. Source: careermap.jp company profile."},
+    {"name": "株式会社富澤商店 (TOMIZ)", "url": "https://official.tomiz.com/", "channel_type": "retailer", "location": "Tokyo (Machida)",
+     "why": "Nationwide specialty retailer of baking and confectionery ingredients — a possible retail channel for premium honey. Source: company brochure."}
+  ]
+}

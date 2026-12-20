@@ -1,0 +1,16 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "cd apps/web && npm ci --no-audit --no-fund",
+  "buildCommand": "cd apps/web && NEXT_OUTPUT=export NEXT_PUBLIC_API_URL=/api npm run build",
+  "outputDirectory": "apps/web/out",
+  "trailingSlash": true,
+  "regions": ["fra1"],
+  "functions": {
+    "api/index.py": {
+      "maxDuration": 300,
+      "excludeFiles": "{apps/web/**,docs/**,tests/**,evaluations/**,scripts/**,database/**,nexus-evidence/**,web_dist/**}"
+    }
+  },
+  "rewrites": [{ "source": "/api/(.*)", "destination": "/api/index" }]
+}
