@@ -335,3 +335,10 @@ def test_get_store_selection(tmp_path):
     assert isinstance(supa, SupabaseStore)
     with pytest.raises(ValueError):
         SupabaseStore("", "")
+
+
+def test_supabase_headers_support_both_key_styles():
+    from core.store import _auth_headers
+
+    assert "Authorization" not in _auth_headers("sb_secret_abc")
+    assert _auth_headers("eyJhbGciOi.x.y")["Authorization"] == "Bearer eyJhbGciOi.x.y"

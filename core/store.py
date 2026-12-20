@@ -265,6 +265,15 @@ def _ts(dt: datetime | None) -> str | None:
     return dt.isoformat().replace("+00:00", "Z") if dt else None
 
 
+def _auth_headers(key: str) -> dict[str, str]:
+    """Legacy service_role keys are JWTs and go in both headers. New-style secret keys
+    (sb_secret_...) are not JWTs, so they are sent only as the apikey header."""
+    headers = {"apikey": key, "Content-Type": "application/json"}
+    if not key.startswith("sb_"):
+        headers["Authorization"] = f"Bearer {key}"
+    return headers
+
+
 class SupabaseStore:
     """PostgREST-backed store. Uses the service key: never expose this class to a browser."""
 
@@ -276,8 +285,7 @@ class SupabaseStore:
             base_url=url.rstrip("/") + "/rest/v1",
             timeout=timeout_s,
             transport=transport,
-            headers={"apikey": service_key, "Authorization": f"Bearer {service_key}",
-                     "Content-Type": "application/json"},
+            headers=_auth_headers(service_key),
         )
 
     def close(self) -> None:
