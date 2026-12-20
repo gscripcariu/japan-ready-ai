@@ -31,6 +31,34 @@ class LLMError(RuntimeError):
     pass
 
 
+# Preferred model families, best first, used when the configured model is not available
+# to this account (Fireworks answers 404 for an unknown or retired model id).
+PREFERRED_FAMILIES = ("kimi", "deepseek", "glm", "qwen", "gpt-oss", "llama", "minimax")
+_resolved_models: dict[str, str] = {}  # configured id -> id that actually works, per process
+
+
+def list_available_models(settings: Settings, transport: httpx.BaseTransport | None = None) -> list[str]:
+    """Model ids the account can call (OpenAI-compatible GET /models). Never returns the key."""
+    headers = {"Authorization": f"Bearer {settings.fireworks_api_key}"}
+    with httpx.Client(base_url=settings.fireworks_base_url, timeout=20, transport=transport) as client:
+        resp = client.get("/models", headers=headers)
+    resp.raise_for_status()
+    data = resp.json()
+    items = data.get("data", data if isinstance(data, list) else [])
+    return [m["id"] if isinstance(m, dict) else str(m) for m in items]
+
+
+def pick_fallback_model(available: list[str], exclude: str = "") -> str | None:
+    """Choose the best chat model from the list, by family preference. Skips embedding/image/audio models."""
+    skip = ("embed", "rerank", "whisper", "flux", "image", "vision-only", "tts", "stable-diffusion")
+    chat = [m for m in available if m != exclude and not any(k in m.lower() for k in skip)]
+    for fam in PREFERRED_FAMILIES:
+        for m in chat:
+            if fam in m.lower():
+                return m
+    return chat[0] if chat else None
+
+
 class LLMClient:
     """One method: generate a validated Pydantic object.
 
@@ -64,9 +92,10 @@ class LLMClient:
             result = mock_factory()
             self.calls.append({"agent": agent, "mode": "mock", "ms": int((time.perf_counter() - started) * 1000)})
             return result
+        wanted = model or self.settings.fireworks_model
         return self._call_fireworks(
             agent=agent, system=system, user=user, output_model=output_model,
-            model=model or self.settings.fireworks_model, temperature=temperature, max_tokens=max_tokens,
+            model=_resolved_models.get(wanted, wanted), temperature=temperature, max_tokens=max_tokens,
         )
 
     # ------------------------------------------------------------------
@@ -94,8 +123,14 @@ class LLMClient:
         }
         headers = {"Authorization": f"Bearer {self.settings.fireworks_api_key}"}
         last_err: Exception | None = None
+        configured = model
+        tried_fallback = False
+        dropped_format = False
 
-        for attempt in range(self.settings.fireworks_max_retries + 1):
+        attempt = -1
+        free_retries = 2  # a model switch or dropping response_format does not use up a retry
+        while attempt < self.settings.fireworks_max_retries:
+            attempt += 1
             started = time.perf_counter()
             try:
                 with httpx.Client(
@@ -104,9 +139,28 @@ class LLMClient:
                     transport=self._transport,
                 ) as client:
                     resp = client.post("/chat/completions", json=payload, headers=headers)
+                if resp.status_code == 404 and not tried_fallback:
+                    # Unknown or retired model id: ask Fireworks what this account can use.
+                    tried_fallback = True
+                    alt = pick_fallback_model(list_available_models(self.settings, self._transport), exclude=model)
+                    if alt:
+                        log.warning("Model %s not found (404); switching to %s", model, alt)
+                        _resolved_models[configured] = alt
+                        model = payload["model"] = alt
+                        attempt -= 1 if free_retries > 0 else 0
+                        free_retries -= 1
+                        continue
+                if resp.status_code == 400 and not dropped_format and "response_format" in resp.text:
+                    # Model does not support json_schema: the schema is also in the prompt, so retry without it.
+                    dropped_format = True
+                    payload.pop("response_format", None)
+                    attempt -= 1 if free_retries > 0 else 0
+                    free_retries -= 1
+                    continue
                 if resp.status_code == 429 or resp.status_code >= 500:
                     raise LLMError(f"Fireworks HTTP {resp.status_code}: {resp.text[:300]}")
-                resp.raise_for_status()
+                if resp.status_code >= 400:
+                    raise LLMError(f"Fireworks HTTP {resp.status_code} for model {model}: {resp.text[:300]}")
                 data = resp.json()
                 content = data["choices"][0]["message"]["content"]
                 result = output_model.model_validate_json(_strip_fences(content))

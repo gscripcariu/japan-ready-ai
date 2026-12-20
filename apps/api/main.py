@@ -206,6 +206,27 @@ def health() -> HealthResponse:
                           client_executes=settings.client_executes, live_ready=bool(settings.fireworks_api_key))
 
 
+@app.get("/llm/models", tags=["system"])
+def llm_models() -> dict:
+    """Diagnostics: which Fireworks chat models this deployment's key can call, and which one
+    the app would fall back to. Returns model names only, never the key."""
+    from integrations.fireworks import _resolved_models, list_available_models, pick_fallback_model
+
+    if not settings.fireworks_api_key:
+        return {"configured": settings.fireworks_model, "available": [], "note": "FIREWORKS_API_KEY not set"}
+    try:
+        available = list_available_models(settings)
+    except Exception as err:  # surface the reason, not a 500
+        return {"configured": settings.fireworks_model, "error": f"{type(err).__name__}: {str(err)[:200]}"}
+    return {
+        "configured": settings.fireworks_model,
+        "configured_available": settings.fireworks_model in available,
+        "fallback": pick_fallback_model(available, exclude=settings.fireworks_model),
+        "resolved": dict(_resolved_models),
+        "available": available,
+    }
+
+
 # =============================================================================
 # Projects
 # =============================================================================
